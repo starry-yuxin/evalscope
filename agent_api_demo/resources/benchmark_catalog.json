@@ -1,0 +1,434 @@
+[
+  {
+    "benchmark_id": "docvqa",
+    "pretty_name": "DocVQA",
+    "category": "vlm",
+    "modalities": [
+      "text",
+      "image"
+    ],
+    "capabilities": [
+      "multi_modal",
+      "knowledge",
+      "qa"
+    ],
+    "tags": [
+      "MultiModal",
+      "Knowledge",
+      "QA"
+    ],
+    "subsets": [
+      "DocVQA"
+    ],
+    "metrics": [
+      "anls"
+    ],
+    "dataset_id": "lmms-lab/DocVQA",
+    "default_dataset_hub": "modelscope",
+    "requires_judge": false,
+    "requires_sandbox": false,
+    "verified": true,
+    "notes": [
+      "Provider image limits may exclude oversized document images when ignore_errors is enabled."
+    ],
+    "description": "评测视觉语言模型读取文档图片并回答问题的能力。"
+  },
+  {
+    "benchmark_id": "gsm8k",
+    "pretty_name": "GSM8K",
+    "category": "llm",
+    "modalities": [
+      "text"
+    ],
+    "capabilities": [
+      "math",
+      "reasoning"
+    ],
+    "tags": [
+      "Math",
+      "Reasoning"
+    ],
+    "subsets": [
+      "main"
+    ],
+    "metrics": [
+      "accuracy"
+    ],
+    "dataset_id": "AI-ModelScope/gsm8k",
+    "default_dataset_hub": "modelscope",
+    "requires_judge": false,
+    "requires_sandbox": false,
+    "verified": true,
+    "notes": [],
+    "description": "评测模型解决小学数学文字应用题的能力。"
+  },
+  {
+    "benchmark_id": "hellaswag",
+    "pretty_name": "HellaSwag",
+    "category": "llm",
+    "modalities": [
+      "text"
+    ],
+    "capabilities": [
+      "commonsense",
+      "mcq",
+      "knowledge"
+    ],
+    "tags": [
+      "Commonsense",
+      "MCQ",
+      "Knowledge"
+    ],
+    "subsets": [
+      "default"
+    ],
+    "metrics": [
+      "accuracy"
+    ],
+    "dataset_id": "evalscope/hellaswag",
+    "default_dataset_hub": "modelscope",
+    "requires_judge": false,
+    "requires_sandbox": false,
+    "verified": true,
+    "notes": [],
+    "description": "评测模型进行常识推理并补全合理情境的能力。"
+  },
+  {
+    "benchmark_id": "humaneval",
+    "pretty_name": "HumanEval",
+    "category": "llm",
+    "modalities": [
+      "text"
+    ],
+    "capabilities": [
+      "coding"
+    ],
+    "tags": [
+      "Coding"
+    ],
+    "subsets": [
+      "openai_humaneval"
+    ],
+    "metrics": [
+      "accuracy"
+    ],
+    "dataset_id": "opencompass/humaneval",
+    "default_dataset_hub": "modelscope",
+    "requires_judge": false,
+    "requires_sandbox": true,
+    "verified": true,
+    "notes": [
+      "Generated code must run in an isolated execution environment."
+    ],
+    "description": "评测模型根据函数说明生成可执行 Python 代码的能力。"
+  },
+  {
+    "benchmark_id": "ifeval",
+    "pretty_name": "IFEval",
+    "category": "llm",
+    "modalities": [
+      "text"
+    ],
+    "capabilities": [
+      "instruction_following"
+    ],
+    "tags": [
+      "InstructionFollowing"
+    ],
+    "subsets": [
+      "default"
+    ],
+    "metrics": [
+      "prompt_level_strict",
+      "inst_level_strict",
+      "prompt_level_loose",
+      "inst_level_loose"
+    ],
+    "dataset_id": "opencompass/ifeval",
+    "default_dataset_hub": "modelscope",
+    "requires_judge": false,
+    "requires_sandbox": false,
+    "verified": true,
+    "notes": [
+      "Requires the IFEval optional dependencies."
+    ],
+    "description": "评测模型遵循格式、关键词和输出约束等可验证指令的能力。"
+  },
+  {
+    "benchmark_id": "longbench_v2",
+    "pretty_name": "LongBench-v2",
+    "category": "llm",
+    "modalities": [
+      "text"
+    ],
+    "capabilities": [
+      "reading_comprehension",
+      "mcq",
+      "long_context"
+    ],
+    "tags": [
+      "ReadingComprehension",
+      "MCQ",
+      "LongContext"
+    ],
+    "subsets": [
+      "short",
+      "medium",
+      "long"
+    ],
+    "metrics": [
+      "accuracy"
+    ],
+    "dataset_id": "ZhipuAI/LongBench-v2",
+    "default_dataset_hub": "modelscope",
+    "requires_judge": false,
+    "requires_sandbox": false,
+    "verified": true,
+    "notes": [],
+    "description": "评测模型处理不同长度长文本任务的能力。"
+  },
+  {
+    "benchmark_id": "mia_bench",
+    "pretty_name": "MIA-Bench",
+    "category": "vlm",
+    "modalities": [
+      "text",
+      "image"
+    ],
+    "capabilities": [
+      "multi_modal",
+      "instruction_following",
+      "qa"
+    ],
+    "tags": [
+      "MultiModal",
+      "InstructionFollowing",
+      "QA"
+    ],
+    "subsets": [
+      "default"
+    ],
+    "metrics": [
+      "judge_score"
+    ],
+    "dataset_id": "lmms-lab/MIA-Bench",
+    "default_dataset_hub": "modelscope",
+    "requires_judge": true,
+    "requires_sandbox": false,
+    "verified": true,
+    "notes": [],
+    "description": "使用 Judge 评测多模态模型的指令遵循与回答质量。"
+  },
+  {
+    "benchmark_id": "mm_bench",
+    "pretty_name": "MMBench",
+    "category": "vlm",
+    "modalities": [
+      "text",
+      "image"
+    ],
+    "capabilities": [
+      "multi_modal",
+      "knowledge",
+      "qa"
+    ],
+    "tags": [
+      "MultiModal",
+      "Knowledge",
+      "QA"
+    ],
+    "subsets": [
+      "cn",
+      "en"
+    ],
+    "metrics": [
+      "accuracy"
+    ],
+    "dataset_id": "lmms-lab/MMBench",
+    "default_dataset_hub": "modelscope",
+    "requires_judge": false,
+    "requires_sandbox": false,
+    "verified": true,
+    "notes": [],
+    "description": "评测视觉语言模型的中文和英文多模态理解能力。"
+  },
+  {
+    "benchmark_id": "mmmu",
+    "pretty_name": "MMMU",
+    "category": "vlm",
+    "modalities": [
+      "text",
+      "image"
+    ],
+    "capabilities": [
+      "multi_modal",
+      "knowledge",
+      "qa"
+    ],
+    "tags": [
+      "MultiModal",
+      "Knowledge",
+      "QA"
+    ],
+    "subsets": [
+      "Accounting",
+      "Agriculture",
+      "Architecture_and_Engineering",
+      "Art",
+      "Art_Theory",
+      "Basic_Medical_Science",
+      "Biology",
+      "Chemistry",
+      "Clinical_Medicine",
+      "Computer_Science",
+      "Design",
+      "Diagnostics_and_Laboratory_Medicine",
+      "Economics",
+      "Electronics",
+      "Energy_and_Power",
+      "Finance",
+      "Geography",
+      "History",
+      "Literature",
+      "Manage",
+      "Marketing",
+      "Materials",
+      "Math",
+      "Mechanical_Engineering",
+      "Music",
+      "Pharmacy",
+      "Physics",
+      "Psychology",
+      "Public_Health",
+      "Sociology"
+    ],
+    "metrics": [
+      "accuracy"
+    ],
+    "dataset_id": "AI-ModelScope/MMMU",
+    "default_dataset_hub": "modelscope",
+    "requires_judge": false,
+    "requires_sandbox": false,
+    "verified": true,
+    "notes": [],
+    "description": "评测视觉语言模型在多学科问题上的理解与推理能力。"
+  },
+  {
+    "benchmark_id": "mt_bench",
+    "pretty_name": "MT-Bench",
+    "category": "llm",
+    "modalities": [
+      "text"
+    ],
+    "capabilities": [
+      "qa",
+      "instruction_following",
+      "multi_turn",
+      "reasoning",
+      "coding",
+      "math"
+    ],
+    "tags": [
+      "QA",
+      "InstructionFollowing",
+      "MultiTurn",
+      "Reasoning",
+      "Coding",
+      "Math"
+    ],
+    "subsets": [
+      "writing",
+      "roleplay",
+      "reasoning",
+      "math",
+      "coding",
+      "extraction",
+      "stem",
+      "humanities"
+    ],
+    "metrics": [
+      "judge_score",
+      "first_turn_judge_score",
+      "second_turn_judge_score"
+    ],
+    "dataset_id": "HuggingFaceH4/mt_bench_prompts",
+    "default_dataset_hub": "modelscope",
+    "requires_judge": true,
+    "requires_sandbox": false,
+    "verified": true,
+    "notes": [],
+    "description": "使用 Judge 评测模型的多轮对话综合能力。"
+  },
+  {
+    "benchmark_id": "mvbench",
+    "pretty_name": "MVBench",
+    "category": "vlm",
+    "modalities": [
+      "text",
+      "video"
+    ],
+    "capabilities": [
+      "multi_modal",
+      "video",
+      "mcq"
+    ],
+    "tags": [
+      "MultiModal",
+      "Video",
+      "MCQ"
+    ],
+    "subsets": [
+      "action_antonym"
+    ],
+    "metrics": [
+      "accuracy"
+    ],
+    "dataset_id": "PKU-Alignment/MVBench",
+    "default_dataset_hub": "huggingface",
+    "requires_judge": false,
+    "requires_sandbox": false,
+    "verified": true,
+    "notes": [
+      "The verified dataset path uses the Hugging Face subset layout."
+    ],
+    "description": "评测视觉语言模型对视频动作和时序信息的理解能力。"
+  },
+  {
+    "benchmark_id": "pope",
+    "pretty_name": "POPE",
+    "category": "vlm",
+    "modalities": [
+      "text",
+      "image"
+    ],
+    "capabilities": [
+      "multi_modal",
+      "hallucination",
+      "yes/_no"
+    ],
+    "tags": [
+      "MultiModal",
+      "Hallucination",
+      "Yes/No"
+    ],
+    "subsets": [
+      "popular",
+      "adversarial",
+      "random"
+    ],
+    "metrics": [
+      "accuracy",
+      "precision",
+      "recall",
+      "f1",
+      "yes_ratio"
+    ],
+    "dataset_id": "lmms-lab/POPE",
+    "default_dataset_hub": "modelscope",
+    "requires_judge": false,
+    "requires_sandbox": false,
+    "verified": true,
+    "notes": [],
+    "description": "评测视觉语言模型是否会声称图像中存在实际不存在的物体。"
+  }
+]

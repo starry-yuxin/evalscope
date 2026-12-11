@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://evalscope.local/schemas/agent-api-demo-case.json",
+  "title": "EvalScope Agent API Demo Case",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "category", "requires_benchmark_catalog", "input", "output"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^yuxin_[0-9]{3}$"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "benchmark_discovery",
+        "preflight",
+        "basic_submission",
+        "benchmark_selection",
+        "advanced_configuration",
+        "job_lifecycle"
+      ]
+    },
+    "requires_benchmark_catalog": {
+      "type": "boolean"
+    },
+    "input": {
+      "type": "string",
+      "minLength": 1
+    },
+    "output": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["FastAPI", "parameter"],
+      "properties": {
+        "FastAPI": {
+          "type": "string",
+          "pattern": "^(GET|POST|DELETE) /"
+        },
+        "parameter": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["path", "query", "body"],
+          "properties": {
+            "path": {"type": "object"},
+            "query": {"type": "object"},
+            "body": {
+              "oneOf": [
+                {"type": "object"},
+                {"type": "null"}
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}
