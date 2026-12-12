@@ -1,0 +1,3010 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "EvalScope Agent API",
+    "description": "Asynchronous capability, Agent, and performance tasks for upper-level agents.",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/benchmarks": {
+      "get": {
+        "summary": "Benchmarks",
+        "operationId": "benchmarks_v1_benchmarks_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "capability",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Capability"
+            }
+          },
+          {
+            "name": "modality",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Modality"
+            }
+          },
+          {
+            "name": "verified_only",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Verified Only"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/BenchmarkInfo"
+                  },
+                  "title": "Response Benchmarks V1 Benchmarks Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/benchmarks/{benchmark_id}": {
+      "get": {
+        "summary": "Benchmark Detail",
+        "operationId": "benchmark_detail_v1_benchmarks__benchmark_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "benchmark_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Benchmark Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BenchmarkInfo"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/evaluations/preflight": {
+      "post": {
+        "summary": "Evaluation Preflight",
+        "operationId": "evaluation_preflight_v1_evaluations_preflight_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HttpEvaluationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PreflightResult"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/v1/evaluations": {
+      "post": {
+        "summary": "Submit",
+        "operationId": "submit_v1_evaluations_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HttpEvaluationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubmitEvaluationResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/v1/jobs": {
+      "post": {
+        "summary": "Submit Job",
+        "operationId": "submit_job_v1_jobs_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/CapabilityJobRequest"
+                  },
+                  {
+                    "$ref": "#/components/schemas/AgentJobRequest"
+                  },
+                  {
+                    "$ref": "#/components/schemas/PerformanceJobRequest"
+                  }
+                ],
+                "discriminator": {
+                  "propertyName": "task_type",
+                  "mapping": {
+                    "capability": "#/components/schemas/CapabilityJobRequest",
+                    "agent": "#/components/schemas/AgentJobRequest",
+                    "performance": "#/components/schemas/PerformanceJobRequest"
+                  }
+                },
+                "title": "Payload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubmitJobResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/jobs/by-idempotency-key/{idempotency_key}": {
+      "get": {
+        "summary": "Job By Idempotency Key",
+        "operationId": "job_by_idempotency_key_v1_jobs_by_idempotency_key__idempotency_key__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "idempotency_key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+              "title": "Idempotency Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvaluationStatusResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/jobs/{job_id}": {
+      "get": {
+        "summary": "Job Status",
+        "operationId": "job_status_v1_jobs__job_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvaluationStatusResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Cancel Job",
+        "operationId": "cancel_job_v1_jobs__job_id__delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobCancellationResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/jobs/{job_id}/result": {
+      "get": {
+        "summary": "Job Result",
+        "operationId": "job_result_v1_jobs__job_id__result_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/EvaluationResult"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AgentEvaluationResult"
+                    },
+                    {
+                      "$ref": "#/components/schemas/PerformanceTestResult"
+                    },
+                    {
+                      "$ref": "#/components/schemas/PendingJobResultResponse"
+                    }
+                  ],
+                  "title": "Response Job Result V1 Jobs  Job Id  Result Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/jobs/{job_id}/events": {
+      "get": {
+        "summary": "Job Events",
+        "operationId": "job_events_v1_jobs__job_id__events_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          },
+          {
+            "name": "after_cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "After Cursor"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000,
+              "minimum": 1,
+              "default": 100,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventPageResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/evaluations/{job_id}": {
+      "get": {
+        "summary": "Evaluation Status",
+        "operationId": "evaluation_status_v1_evaluations__job_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvaluationStatusResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Cancel",
+        "operationId": "cancel_v1_evaluations__job_id__delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CancellationResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/evaluations/{job_id}/result": {
+      "get": {
+        "summary": "Evaluation Result",
+        "operationId": "evaluation_result_v1_evaluations__job_id__result_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/EvaluationResult"
+                    },
+                    {
+                      "$ref": "#/components/schemas/PendingResultResponse"
+                    }
+                  ],
+                  "title": "Response Evaluation Result V1 Evaluations  Job Id  Result Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/evaluations/{job_id}/events": {
+      "get": {
+        "summary": "Evaluation Events",
+        "operationId": "evaluation_events_v1_evaluations__job_id__events_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          },
+          {
+            "name": "after_cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "After Cursor"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000,
+              "minimum": 1,
+              "default": 100,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventPageResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/evaluations/{job_id}/cancellations": {
+      "post": {
+        "summary": "Cancel Benchmarks",
+        "operationId": "cancel_benchmarks_v1_evaluations__job_id__cancellations_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PartialCancellationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CancellationResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AgentBenchmarkError": {
+        "properties": {
+          "error_type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "error_type",
+          "message"
+        ],
+        "title": "AgentBenchmarkError",
+        "description": "Failure details for one Agent benchmark execution."
+      },
+      "AgentEvaluationArtifacts": {
+        "properties": {
+          "root": {
+            "type": "string",
+            "title": "Root"
+          },
+          "benchmark_roots": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Benchmark Roots"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "root",
+          "benchmark_roots"
+        ],
+        "title": "AgentEvaluationArtifacts",
+        "description": "EvalScope output locations produced by the backend."
+      },
+      "AgentEvaluationProvenance": {
+        "properties": {
+          "evalscope_version": {
+            "type": "string",
+            "title": "Evalscope Version"
+          },
+          "model_id": {
+            "type": "string",
+            "title": "Model Id"
+          },
+          "api_url": {
+            "type": "string",
+            "title": "Api Url"
+          },
+          "eval_type": {
+            "type": "string",
+            "title": "Eval Type"
+          },
+          "dataset_hub": {
+            "type": "string",
+            "enum": [
+              "modelscope",
+              "huggingface"
+            ],
+            "title": "Dataset Hub"
+          },
+          "benchmarks": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Benchmarks"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "evalscope_version",
+          "model_id",
+          "api_url",
+          "eval_type",
+          "dataset_hub",
+          "benchmarks"
+        ],
+        "title": "AgentEvaluationProvenance",
+        "description": "Non-secret execution metadata for reproducibility."
+      },
+      "AgentEvaluationResult": {
+        "properties": {
+          "task_type": {
+            "type": "string",
+            "const": "agent",
+            "title": "Task Type",
+            "default": "agent"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "completed",
+              "partial_success",
+              "failed",
+              "cancelled"
+            ],
+            "title": "Status",
+            "default": "completed"
+          },
+          "summary": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Summary"
+          },
+          "errors": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/AgentBenchmarkError"
+            },
+            "type": "object",
+            "title": "Errors"
+          },
+          "artifacts": {
+            "$ref": "#/components/schemas/AgentEvaluationArtifacts"
+          },
+          "provenance": {
+            "$ref": "#/components/schemas/AgentEvaluationProvenance"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "summary",
+          "artifacts",
+          "provenance"
+        ],
+        "title": "AgentEvaluationResult",
+        "description": "Structured result returned to the unified FastAPI task lifecycle."
+      },
+      "AgentJobRequest": {
+        "properties": {
+          "task_type": {
+            "type": "string",
+            "const": "agent",
+            "title": "Task Type"
+          },
+          "config": {
+            "$ref": "#/components/schemas/HttpAgentEvaluationConfig"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "task_type",
+          "config"
+        ],
+        "title": "AgentJobRequest",
+        "description": "Unified task submission for Agent evaluation."
+      },
+      "ArtifactRefs": {
+        "properties": {
+          "root": {
+            "type": "string",
+            "title": "Root"
+          },
+          "configs": {
+            "type": "string",
+            "title": "Configs"
+          },
+          "logs": {
+            "type": "string",
+            "title": "Logs"
+          },
+          "predictions": {
+            "type": "string",
+            "title": "Predictions"
+          },
+          "reviews": {
+            "type": "string",
+            "title": "Reviews"
+          },
+          "reports": {
+            "type": "string",
+            "title": "Reports"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "root",
+          "configs",
+          "logs",
+          "predictions",
+          "reviews",
+          "reports"
+        ],
+        "title": "ArtifactRefs",
+        "description": "Paths to EvalScope-native artifacts retained for audit and debugging."
+      },
+      "BenchmarkInfo": {
+        "properties": {
+          "benchmark_id": {
+            "type": "string",
+            "title": "Benchmark Id"
+          },
+          "pretty_name": {
+            "type": "string",
+            "title": "Pretty Name"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "llm",
+              "vlm"
+            ],
+            "title": "Category"
+          },
+          "modalities": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Modalities"
+          },
+          "capabilities": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Capabilities"
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Tags"
+          },
+          "subsets": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Subsets"
+          },
+          "metrics": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Metrics"
+          },
+          "dataset_id": {
+            "type": "string",
+            "title": "Dataset Id"
+          },
+          "default_dataset_hub": {
+            "type": "string",
+            "enum": [
+              "modelscope",
+              "huggingface"
+            ],
+            "title": "Default Dataset Hub",
+            "default": "modelscope"
+          },
+          "requires_judge": {
+            "type": "boolean",
+            "title": "Requires Judge",
+            "default": false
+          },
+          "requires_sandbox": {
+            "type": "boolean",
+            "title": "Requires Sandbox",
+            "default": false
+          },
+          "verified": {
+            "type": "boolean",
+            "title": "Verified",
+            "default": false
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Notes"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "benchmark_id",
+          "pretty_name",
+          "category",
+          "modalities",
+          "capabilities",
+          "tags",
+          "subsets",
+          "metrics",
+          "dataset_id"
+        ],
+        "title": "BenchmarkInfo",
+        "description": "Stable benchmark metadata exposed to an evaluation-planning agent."
+      },
+      "BenchmarkJobState": {
+        "properties": {
+          "benchmark_id": {
+            "type": "string",
+            "title": "Benchmark Id"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "running",
+              "cancellation_requested",
+              "interrupted",
+              "recovering",
+              "completed",
+              "partial_success",
+              "failed",
+              "cancelled"
+            ],
+            "title": "Status",
+            "default": "queued"
+          },
+          "current": {
+            "type": "integer",
+            "title": "Current",
+            "default": 0
+          },
+          "total": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total"
+          },
+          "percent": {
+            "type": "number",
+            "title": "Percent",
+            "default": 0.0
+          },
+          "result_available": {
+            "type": "boolean",
+            "title": "Result Available",
+            "default": false
+          },
+          "message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "benchmark_id"
+        ],
+        "title": "BenchmarkJobState"
+      },
+      "BenchmarkOptions": {
+        "properties": {
+          "subsets": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subsets"
+          },
+          "limit_per_subset": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Limit Per Subset"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "BenchmarkOptions",
+        "description": "Safe per-benchmark overrides layered on top of request defaults."
+      },
+      "BenchmarkResult": {
+        "properties": {
+          "benchmark_id": {
+            "type": "string",
+            "title": "Benchmark Id"
+          },
+          "model_id": {
+            "type": "string",
+            "title": "Model Id"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "completed",
+              "partial_success",
+              "failed",
+              "cancelled"
+            ],
+            "title": "Status",
+            "default": "completed"
+          },
+          "metrics": {
+            "items": {
+              "$ref": "#/components/schemas/MetricResult"
+            },
+            "type": "array",
+            "title": "Metrics"
+          },
+          "requested_samples": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Requested Samples"
+          },
+          "processed_samples": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Processed Samples"
+          },
+          "succeeded_samples": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Succeeded Samples"
+          },
+          "errored_samples": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Errored Samples"
+          },
+          "incomplete": {
+            "type": "boolean",
+            "title": "Incomplete",
+            "default": false
+          },
+          "judge_summary": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Judge Summary"
+          },
+          "error_codes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Error Codes"
+          },
+          "artifact_root": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Artifact Root"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "benchmark_id",
+          "model_id"
+        ],
+        "title": "BenchmarkResult",
+        "description": "Normalized result for one benchmark."
+      },
+      "CancellationResponse": {
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "title": "Job Id"
+          },
+          "accepted": {
+            "type": "boolean",
+            "title": "Accepted"
+          },
+          "status": {
+            "type": "string",
+            "const": "cancellation_requested",
+            "title": "Status",
+            "default": "cancellation_requested"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "job_id",
+          "accepted"
+        ],
+        "title": "CancellationResponse"
+      },
+      "CapabilityJobRequest": {
+        "properties": {
+          "task_type": {
+            "type": "string",
+            "const": "capability",
+            "title": "Task Type"
+          },
+          "config": {
+            "$ref": "#/components/schemas/HttpEvaluationRequest"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "task_type",
+          "config"
+        ],
+        "title": "CapabilityJobRequest",
+        "description": "Unified task submission for LLM/VLM capability evaluation."
+      },
+      "EvaluationError": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "stage": {
+            "type": "string",
+            "enum": [
+              "preflight",
+              "validation",
+              "dataset_load",
+              "model",
+              "judge",
+              "sandbox",
+              "scoring",
+              "report",
+              "cleanup",
+              "execution",
+              "result"
+            ],
+            "title": "Stage"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category",
+            "default": "unknown"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "benchmarks": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Benchmarks"
+          },
+          "retryable": {
+            "type": "boolean",
+            "title": "Retryable",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "code",
+          "stage",
+          "message"
+        ],
+        "title": "EvaluationError",
+        "description": "Structured execution error safe for an upper-level agent to inspect."
+      },
+      "EvaluationResult": {
+        "properties": {
+          "run_id": {
+            "type": "string",
+            "title": "Run Id"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "completed",
+              "partial_success",
+              "failed",
+              "cancelled"
+            ],
+            "title": "Status"
+          },
+          "benchmarks": {
+            "items": {
+              "$ref": "#/components/schemas/BenchmarkResult"
+            },
+            "type": "array",
+            "title": "Benchmarks"
+          },
+          "sample_summary": {
+            "$ref": "#/components/schemas/SampleSummary"
+          },
+          "artifacts": {
+            "items": {
+              "$ref": "#/components/schemas/ArtifactRefs"
+            },
+            "type": "array",
+            "title": "Artifacts"
+          },
+          "errors": {
+            "items": {
+              "$ref": "#/components/schemas/EvaluationError"
+            },
+            "type": "array",
+            "title": "Errors"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "run_id",
+          "status",
+          "benchmarks",
+          "artifacts"
+        ],
+        "title": "EvaluationResult",
+        "description": "Unified result for a logical evaluation, including split backend runs."
+      },
+      "EvaluationStatusResponse": {
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "title": "Job Id"
+          },
+          "task_type": {
+            "type": "string",
+            "enum": [
+              "capability",
+              "agent",
+              "performance"
+            ],
+            "title": "Task Type",
+            "default": "capability"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "validating",
+              "loading_dataset",
+              "running_model",
+              "running_judge",
+              "scoring",
+              "generating_report",
+              "cancellation_requested",
+              "interrupted",
+              "recovering",
+              "completed",
+              "partial_success",
+              "failed",
+              "cancelled"
+            ],
+            "title": "Status"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          },
+          "progress": {
+            "$ref": "#/components/schemas/JobProgress"
+          },
+          "benchmarks": {
+            "items": {
+              "$ref": "#/components/schemas/BenchmarkJobState"
+            },
+            "type": "array",
+            "title": "Benchmarks"
+          },
+          "result_available": {
+            "type": "boolean",
+            "title": "Result Available",
+            "default": false
+          },
+          "message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message"
+          },
+          "attempt": {
+            "type": "integer",
+            "title": "Attempt",
+            "default": 0
+          },
+          "recovery_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recovery Reason"
+          },
+          "recovery_supported": {
+            "type": "boolean",
+            "title": "Recovery Supported",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "job_id",
+          "status",
+          "created_at",
+          "updated_at",
+          "progress"
+        ],
+        "title": "EvaluationStatusResponse"
+      },
+      "EventPageResponse": {
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "title": "Job Id"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/RunEvent"
+            },
+            "type": "array",
+            "title": "Events"
+          },
+          "next_cursor": {
+            "type": "integer",
+            "title": "Next Cursor"
+          },
+          "has_more": {
+            "type": "boolean",
+            "title": "Has More"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "job_id",
+          "events",
+          "next_cursor",
+          "has_more"
+        ],
+        "title": "EventPageResponse"
+      },
+      "GenerationOptions": {
+        "properties": {
+          "temperature": {
+            "type": "number",
+            "maximum": 2.0,
+            "minimum": 0.0,
+            "title": "Temperature",
+            "default": 0.0
+          },
+          "max_tokens": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Tokens"
+          },
+          "timeout": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Timeout"
+          },
+          "retries": {
+            "type": "integer",
+            "maximum": 10.0,
+            "minimum": 1.0,
+            "title": "Retries",
+            "default": 3
+          },
+          "retry_interval": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Retry Interval",
+            "default": 0
+          },
+          "stream": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stream"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "GenerationOptions",
+        "description": "Common generation settings forwarded to EvalScope."
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "ok",
+            "title": "Status",
+            "default": "ok"
+          },
+          "service": {
+            "type": "string",
+            "title": "Service",
+            "default": "evalscope-agent-api"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "revision": {
+            "type": "string",
+            "title": "Revision"
+          },
+          "started_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Started At"
+          },
+          "enabled_backends": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "capability",
+                "agent",
+                "performance"
+              ]
+            },
+            "type": "array",
+            "title": "Enabled Backends"
+          },
+          "unavailable_backends": {
+            "additionalProperties": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "propertyNames": {
+              "enum": [
+                "capability",
+                "agent",
+                "performance"
+              ]
+            },
+            "type": "object",
+            "title": "Unavailable Backends"
+          },
+          "environment": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Environment"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "version",
+          "revision",
+          "started_at",
+          "enabled_backends"
+        ],
+        "title": "HealthResponse"
+      },
+      "HttpAgentBenchmarkOptions": {
+        "properties": {
+          "subsets": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subsets"
+          },
+          "limit_per_subset": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Limit Per Subset"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "HttpAgentBenchmarkOptions",
+        "description": "Remote-safe Agent dataset selection for one benchmark."
+      },
+      "HttpAgentEvaluationConfig": {
+        "properties": {
+          "target": {
+            "$ref": "#/components/schemas/ModelTarget"
+          },
+          "benchmarks": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Benchmarks"
+          },
+          "benchmark_options": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/HttpAgentBenchmarkOptions"
+            },
+            "type": "object",
+            "title": "Benchmark Options"
+          },
+          "limit_per_subset": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Limit Per Subset"
+          },
+          "dataset_hub": {
+            "type": "string",
+            "enum": [
+              "modelscope",
+              "huggingface"
+            ],
+            "title": "Dataset Hub",
+            "default": "modelscope"
+          },
+          "generation": {
+            "$ref": "#/components/schemas/GenerationOptions"
+          },
+          "eval_batch_size": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Eval Batch Size",
+            "default": 1
+          },
+          "repeats": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Repeats",
+            "default": 1
+          },
+          "ignore_errors": {
+            "type": "boolean",
+            "title": "Ignore Errors",
+            "default": true
+          },
+          "seed": {
+            "type": "integer",
+            "title": "Seed",
+            "default": 42
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "target",
+          "benchmarks"
+        ],
+        "title": "HttpAgentEvaluationConfig",
+        "description": "Remote-safe Agent evaluation parameters without server paths or cache controls."
+      },
+      "HttpEvaluationRequest": {
+        "properties": {
+          "target": {
+            "$ref": "#/components/schemas/ModelTarget"
+          },
+          "benchmarks": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Benchmarks"
+          },
+          "limit_per_subset": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Limit Per Subset"
+          },
+          "benchmark_options": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/BenchmarkOptions"
+            },
+            "type": "object",
+            "title": "Benchmark Options"
+          },
+          "dataset_hub": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "modelscope",
+                  "huggingface"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dataset Hub"
+          },
+          "generation": {
+            "$ref": "#/components/schemas/GenerationOptions"
+          },
+          "runtime": {
+            "$ref": "#/components/schemas/RuntimeOptions"
+          },
+          "judge": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/JudgeProfile"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "eval_batch_size": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Eval Batch Size",
+            "default": 1
+          },
+          "ignore_errors": {
+            "type": "boolean",
+            "title": "Ignore Errors",
+            "default": true
+          },
+          "seed": {
+            "type": "integer",
+            "title": "Seed",
+            "default": 42
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "target",
+          "benchmarks"
+        ],
+        "title": "HttpEvaluationRequest",
+        "description": "Remote-safe subset of EvaluationRequest.\n\nServer filesystem fields are intentionally absent. The service owns work\ndirectories and cache paths."
+      },
+      "HttpPerformanceTarget": {
+        "properties": {
+          "model_id": {
+            "type": "string",
+            "title": "Model Id"
+          },
+          "api_url": {
+            "type": "string",
+            "title": "Api Url"
+          },
+          "credential_ref": {
+            "type": "string",
+            "title": "Credential Ref"
+          },
+          "api": {
+            "type": "string",
+            "title": "Api",
+            "default": "openai"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "model_id",
+          "api_url",
+          "credential_ref"
+        ],
+        "title": "HttpPerformanceTarget",
+        "description": "Remote-safe performance target without a server tokenizer path."
+      },
+      "HttpPerformanceTestConfig": {
+        "properties": {
+          "target": {
+            "$ref": "#/components/schemas/HttpPerformanceTarget"
+          },
+          "dataset": {
+            "type": "string",
+            "title": "Dataset",
+            "default": "openqa"
+          },
+          "number": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              }
+            ],
+            "title": "Number",
+            "default": 100
+          },
+          "parallel": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              }
+            ],
+            "title": "Parallel",
+            "default": 1
+          },
+          "rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              }
+            ],
+            "title": "Rate",
+            "default": -1.0
+          },
+          "open_loop": {
+            "type": "boolean",
+            "title": "Open Loop",
+            "default": false
+          },
+          "duration": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1800.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration"
+          },
+          "warmup_num": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "title": "Warmup Num",
+            "default": 0,
+            "ge": 0
+          },
+          "stream": {
+            "type": "boolean",
+            "title": "Stream",
+            "default": true
+          },
+          "max_tokens": {
+            "type": "integer",
+            "maximum": 2048.0,
+            "minimum": 1.0,
+            "title": "Max Tokens",
+            "default": 128
+          },
+          "min_tokens": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2048.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min Tokens"
+          },
+          "min_prompt_length": {
+            "type": "integer",
+            "maximum": 16384.0,
+            "minimum": 0.0,
+            "title": "Min Prompt Length",
+            "default": 0
+          },
+          "max_prompt_length": {
+            "type": "integer",
+            "maximum": 16384.0,
+            "minimum": 1.0,
+            "title": "Max Prompt Length",
+            "default": 2048
+          },
+          "prompt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prompt"
+          },
+          "temperature": {
+            "type": "number",
+            "maximum": 2.0,
+            "minimum": 0.0,
+            "title": "Temperature",
+            "default": 0.0
+          },
+          "seed": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seed",
+            "default": 42
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "target"
+        ],
+        "title": "HttpPerformanceTestConfig",
+        "description": "Remote-safe load-test parameters without server dataset or output paths."
+      },
+      "JobCancellationResponse": {
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "title": "Job Id"
+          },
+          "accepted": {
+            "type": "boolean",
+            "title": "Accepted"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "validating",
+              "loading_dataset",
+              "running_model",
+              "running_judge",
+              "scoring",
+              "generating_report",
+              "cancellation_requested",
+              "interrupted",
+              "recovering",
+              "completed",
+              "partial_success",
+              "failed",
+              "cancelled"
+            ],
+            "title": "Status"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "job_id",
+          "accepted",
+          "status"
+        ],
+        "title": "JobCancellationResponse"
+      },
+      "JobProgress": {
+        "properties": {
+          "current": {
+            "type": "integer",
+            "title": "Current",
+            "default": 0
+          },
+          "total": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total"
+          },
+          "percent": {
+            "type": "number",
+            "title": "Percent",
+            "default": 0.0
+          },
+          "total_is_estimate": {
+            "type": "boolean",
+            "title": "Total Is Estimate",
+            "default": false
+          },
+          "current_benchmark": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current Benchmark"
+          },
+          "completed_groups": {
+            "type": "integer",
+            "title": "Completed Groups",
+            "default": 0
+          },
+          "total_groups": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total Groups"
+          },
+          "current_group": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current Group"
+          },
+          "current_group_benchmarks": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Current Group Benchmarks"
+          },
+          "stage": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "validating",
+              "loading_dataset",
+              "running_model",
+              "running_judge",
+              "scoring",
+              "generating_report",
+              "cancellation_requested",
+              "interrupted",
+              "recovering",
+              "completed",
+              "partial_success",
+              "failed",
+              "cancelled"
+            ],
+            "title": "Stage",
+            "default": "queued"
+          }
+        },
+        "type": "object",
+        "title": "JobProgress"
+      },
+      "JudgeProfile": {
+        "properties": {
+          "model_id": {
+            "type": "string",
+            "title": "Model Id"
+          },
+          "api_url": {
+            "type": "string",
+            "title": "Api Url"
+          },
+          "credential_ref": {
+            "type": "string",
+            "title": "Credential Ref"
+          },
+          "eval_type": {
+            "type": "string",
+            "title": "Eval Type",
+            "default": "openai_api"
+          },
+          "generation_config": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Generation Config"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "model_id",
+          "api_url",
+          "credential_ref"
+        ],
+        "title": "JudgeProfile",
+        "description": "Reference to a separately configured judge model."
+      },
+      "MetricResult": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "score": {
+            "type": "number",
+            "title": "Score"
+          },
+          "num": {
+            "type": "integer",
+            "title": "Num"
+          },
+          "is_primary": {
+            "type": "boolean",
+            "title": "Is Primary",
+            "default": false
+          },
+          "direction": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Direction"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "score",
+          "num"
+        ],
+        "title": "MetricResult",
+        "description": "Normalized aggregate metric returned to an upper-level agent."
+      },
+      "ModelTarget": {
+        "properties": {
+          "model_id": {
+            "type": "string",
+            "title": "Model Id"
+          },
+          "api_url": {
+            "type": "string",
+            "title": "Api Url"
+          },
+          "credential_ref": {
+            "type": "string",
+            "title": "Credential Ref"
+          },
+          "eval_type": {
+            "type": "string",
+            "title": "Eval Type",
+            "default": "openai_api"
+          },
+          "modality": {
+            "type": "string",
+            "enum": [
+              "text",
+              "multimodal"
+            ],
+            "title": "Modality",
+            "default": "text"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "model_id",
+          "api_url",
+          "credential_ref"
+        ],
+        "title": "ModelTarget",
+        "description": "Reference to the model endpoint under evaluation."
+      },
+      "PartialCancellationRequest": {
+        "properties": {
+          "benchmarks": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Benchmarks"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "benchmarks"
+        ],
+        "title": "PartialCancellationRequest"
+      },
+      "PendingJobResultResponse": {
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "title": "Job Id"
+          },
+          "task_type": {
+            "type": "string",
+            "enum": [
+              "capability",
+              "agent",
+              "performance"
+            ],
+            "title": "Task Type"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "validating",
+              "loading_dataset",
+              "running_model",
+              "running_judge",
+              "scoring",
+              "generating_report",
+              "cancellation_requested",
+              "interrupted",
+              "recovering",
+              "completed",
+              "partial_success",
+              "failed",
+              "cancelled"
+            ],
+            "title": "Status"
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail",
+            "default": "job result is not ready"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "job_id",
+          "task_type",
+          "status"
+        ],
+        "title": "PendingJobResultResponse"
+      },
+      "PendingResultResponse": {
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "title": "Job Id"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "validating",
+              "loading_dataset",
+              "running_model",
+              "running_judge",
+              "scoring",
+              "generating_report",
+              "cancellation_requested",
+              "interrupted",
+              "recovering",
+              "completed",
+              "partial_success",
+              "failed",
+              "cancelled"
+            ],
+            "title": "Status"
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail",
+            "default": "evaluation result is not ready"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "job_id",
+          "status"
+        ],
+        "title": "PendingResultResponse"
+      },
+      "PerformanceArtifacts": {
+        "properties": {
+          "output_dir": {
+            "type": "string",
+            "title": "Output Dir"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "output_dir"
+        ],
+        "title": "PerformanceArtifacts",
+        "description": "EvalScope performance output location."
+      },
+      "PerformanceJobRequest": {
+        "properties": {
+          "task_type": {
+            "type": "string",
+            "const": "performance",
+            "title": "Task Type"
+          },
+          "config": {
+            "$ref": "#/components/schemas/HttpPerformanceTestConfig"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "task_type",
+          "config"
+        ],
+        "title": "PerformanceJobRequest",
+        "description": "Unified task submission for model performance testing."
+      },
+      "PerformanceProvenance": {
+        "properties": {
+          "evalscope_version": {
+            "type": "string",
+            "title": "Evalscope Version"
+          },
+          "model_id": {
+            "type": "string",
+            "title": "Model Id"
+          },
+          "api_url": {
+            "type": "string",
+            "title": "Api Url"
+          },
+          "api": {
+            "type": "string",
+            "title": "Api"
+          },
+          "dataset": {
+            "type": "string",
+            "title": "Dataset"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "evalscope_version",
+          "model_id",
+          "api_url",
+          "api",
+          "dataset"
+        ],
+        "title": "PerformanceProvenance",
+        "description": "Non-secret execution metadata for reproducibility."
+      },
+      "PerformanceTestResult": {
+        "properties": {
+          "task_type": {
+            "type": "string",
+            "const": "performance",
+            "title": "Task Type",
+            "default": "performance"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "completed",
+              "cancelled"
+            ],
+            "title": "Status",
+            "default": "completed"
+          },
+          "metrics_partial": {
+            "type": "boolean",
+            "title": "Metrics Partial",
+            "default": false
+          },
+          "summary": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Summary"
+          },
+          "artifacts": {
+            "$ref": "#/components/schemas/PerformanceArtifacts"
+          },
+          "provenance": {
+            "$ref": "#/components/schemas/PerformanceProvenance"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "summary",
+          "artifacts",
+          "provenance"
+        ],
+        "title": "PerformanceTestResult",
+        "description": "Structured performance result returned to the unified task lifecycle."
+      },
+      "PreflightCheck": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "ok": {
+            "type": "boolean",
+            "title": "Ok"
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "ok",
+          "detail"
+        ],
+        "title": "PreflightCheck",
+        "description": "One deterministic validation performed before paid model calls."
+      },
+      "PreflightResult": {
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "title": "Ok"
+          },
+          "checks": {
+            "items": {
+              "$ref": "#/components/schemas/PreflightCheck"
+            },
+            "type": "array",
+            "title": "Checks"
+          },
+          "errors": {
+            "items": {
+              "$ref": "#/components/schemas/EvaluationError"
+            },
+            "type": "array",
+            "title": "Errors"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "ok",
+          "checks"
+        ],
+        "title": "PreflightResult",
+        "description": "Readiness result returned without starting an evaluation."
+      },
+      "RunEvent": {
+        "properties": {
+          "sequence": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Sequence"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Timestamp"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "debug",
+              "info",
+              "warning",
+              "error"
+            ],
+            "title": "Level",
+            "default": "info"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "data": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Data"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "sequence",
+          "timestamp",
+          "type",
+          "message"
+        ],
+        "title": "RunEvent"
+      },
+      "RuntimeOptions": {
+        "properties": {
+          "task_timeout_seconds": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Task Timeout Seconds",
+            "default": 3600.0
+          },
+          "cleanup_timeout_seconds": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Cleanup Timeout Seconds",
+            "default": 15.0
+          },
+          "sandbox_execution_timeout_seconds": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Sandbox Execution Timeout Seconds",
+            "default": 4.0
+          },
+          "preflight_timeout_seconds": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Preflight Timeout Seconds",
+            "default": 5.0
+          },
+          "minimum_free_disk_bytes": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Minimum Free Disk Bytes",
+            "default": 1073741824
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "RuntimeOptions",
+        "description": "Deadlines for one logical evaluation and its cleanup."
+      },
+      "SampleSummary": {
+        "properties": {
+          "planned": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Planned"
+          },
+          "processed": {
+            "type": "integer",
+            "title": "Processed",
+            "default": 0
+          },
+          "successful": {
+            "type": "integer",
+            "title": "Successful",
+            "default": 0
+          },
+          "failed": {
+            "type": "integer",
+            "title": "Failed",
+            "default": 0
+          },
+          "skipped": {
+            "type": "integer",
+            "title": "Skipped",
+            "default": 0
+          },
+          "scored": {
+            "type": "integer",
+            "title": "Scored",
+            "default": 0
+          },
+          "error_counts": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Error Counts"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "SampleSummary",
+        "description": "Sample coverage across all normalized benchmark reports."
+      },
+      "SubmitEvaluationResponse": {
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "title": "Job Id"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "validating",
+              "loading_dataset",
+              "running_model",
+              "running_judge",
+              "scoring",
+              "generating_report",
+              "cancellation_requested",
+              "interrupted",
+              "recovering",
+              "completed",
+              "partial_success",
+              "failed",
+              "cancelled"
+            ],
+            "title": "Status",
+            "default": "queued"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "job_id"
+        ],
+        "title": "SubmitEvaluationResponse"
+      },
+      "SubmitJobResponse": {
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "title": "Job Id"
+          },
+          "task_type": {
+            "type": "string",
+            "enum": [
+              "capability",
+              "agent",
+              "performance"
+            ],
+            "title": "Task Type"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "validating",
+              "loading_dataset",
+              "running_model",
+              "running_judge",
+              "scoring",
+              "generating_report",
+              "cancellation_requested",
+              "interrupted",
+              "recovering",
+              "completed",
+              "partial_success",
+              "failed",
+              "cancelled"
+            ],
+            "title": "Status",
+            "default": "queued"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "job_id",
+          "task_type"
+        ],
+        "title": "SubmitJobResponse",
+        "description": "Acknowledgement returned after a unified task is queued."
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}
