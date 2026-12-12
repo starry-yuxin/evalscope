@@ -1,6 +1,6 @@
 # EvalScope Agent API 单轮调用 Demo
 
-本目录保存“用户自然语言请求 -> 预期 FastAPI 调用”的第一版单轮评测数据。
+本目录保存“用户自然语言请求 -> 预期 FastAPI 调用”的单轮评测数据，包括基础集与挑战集。
 它借鉴 BFCL 的单轮函数调用设计，但只覆盖当前 EvalScope 统一 FastAPI：每题只期望一个
 HTTP 调用，不评测多轮追问、并行工具调用或内部推理轨迹。
 
@@ -20,6 +20,7 @@ HTTP 调用，不评测多轮追问、并行工具调用或内部推理轨迹。
 agent_api_demo/
 ├── README.md
 ├── data/yuxin_20.json
+├── data/yuxin_challenge_20.json
 ├── resources/openapi.json
 ├── resources/benchmark_catalog.json
 ├── schema/demo_case.schema.json
@@ -66,6 +67,10 @@ agent_api_demo/
 
 ## 覆盖范围
 
+`yuxin_20.json` 是基础集，用于确认明确需求能否正确映射到统一 FastAPI；
+`yuxin_challenge_20.json` 是挑战集，在保持单轮、单 API 和唯一标准答案的前提下，增加相似
+API 辨别、隐式 Benchmark 选择、复杂参数绑定、约束遵循和背景干扰。
+
 20 条数据由五部分组成：
 
 | 范围 | 数量 | ID |
@@ -75,6 +80,18 @@ agent_api_demo/
 | 根据能力选择 Benchmark | 4 | `008-011` |
 | 高级评测配置 | 4 | `012-015` |
 | 任务生命周期 | 5 | `016-020` |
+
+挑战集由四部分组成：
+
+| 范围 | 数量 | ID |
+|---|---:|---|
+| 相似 API 辨别 | 4 | `challenge_001-004` |
+| 隐式 Benchmark 选择 | 6 | `challenge_005-010` |
+| 复杂参数构造 | 6 | `challenge_011-016` |
+| 约束与干扰处理 | 4 | `challenge_017-020` |
+
+挑战集不是通过故意省略必要信息制造歧义。每题仍然只有一个合理 API，且全部必填信息均来自
+Prompt 或固定测试资源；难度来自工具区分、语义选择、参数层级和负向约束。
 
 ## 验证
 

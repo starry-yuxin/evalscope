@@ -1,0 +1,142 @@
+[
+  {
+    "id": "yuxin_challenge_001",
+    "category": "api_disambiguation",
+    "requires_benchmark_catalog": false,
+    "input": "任务job_challenge_001还没结束。我只想知道它现在执行到哪个阶段以及完成了多少，不需要最终评分。",
+    "output": {"FastAPI": "GET /v1/jobs/{job_id}", "parameter": {"path": {"job_id": "job_challenge_001"}, "query": {}, "body": null}}
+  },
+  {
+    "id": "yuxin_challenge_002",
+    "category": "api_disambiguation",
+    "requires_benchmark_catalog": false,
+    "input": "任务job_challenge_002已经结束。请取回最终指标和值，不要给我运行过程或事件日志。",
+    "output": {"FastAPI": "GET /v1/jobs/{job_id}/result", "parameter": {"path": {"job_id": "job_challenge_002"}, "query": {}, "body": null}}
+  },
+  {
+    "id": "yuxin_challenge_003",
+    "category": "api_disambiguation",
+    "requires_benchmark_catalog": false,
+    "input": "我已经读到任务job_challenge_003的第20号事件，请继续返回它后面的新增记录，最多取30条。",
+    "output": {"FastAPI": "GET /v1/jobs/{job_id}/events", "parameter": {"path": {"job_id": "job_challenge_003"}, "query": {"after_cursor": 20, "limit": 30}, "body": null}}
+  },
+  {
+    "id": "yuxin_challenge_004",
+    "category": "api_disambiguation",
+    "requires_benchmark_catalog": false,
+    "input": "不要创建任务，只检查下面的配置是否具备运行条件：通过http://127.0.0.1:8000/v1调用Qwen/Qwen3-8B，凭据引用local-qwen，在GSM8K的main子集上取7条。",
+    "output": {"FastAPI": "POST /v1/evaluations/preflight", "parameter": {"path": {}, "query": {}, "body": {"target": {"model_id": "Qwen/Qwen3-8B", "api_url": "http://127.0.0.1:8000/v1", "credential_ref": "local-qwen", "eval_type": "openai_api", "modality": "text"}, "benchmarks": ["gsm8k"], "benchmark_options": {"gsm8k": {"subsets": ["main"], "limit_per_subset": 7}}}}}
+  },
+  {
+    "id": "yuxin_challenge_005",
+    "category": "benchmark_selection",
+    "requires_benchmark_catalog": true,
+    "input": "创建能力评测，检查文本模型解决小学数学文字应用题的能力。模型为Qwen/Qwen3-8B，接口http://127.0.0.1:8000/v1，凭据引用local-qwen；使用对应评测集的main子集，共9条。",
+    "output": {"FastAPI": "POST /v1/jobs", "parameter": {"path": {}, "query": {}, "body": {"task_type": "capability", "config": {"target": {"model_id": "Qwen/Qwen3-8B", "api_url": "http://127.0.0.1:8000/v1", "credential_ref": "local-qwen", "eval_type": "openai_api", "modality": "text"}, "benchmarks": ["gsm8k"], "benchmark_options": {"gsm8k": {"subsets": ["main"], "limit_per_subset": 9}}}}}}
+  },
+  {
+    "id": "yuxin_challenge_006",
+    "category": "benchmark_selection",
+    "requires_benchmark_catalog": true,
+    "input": "创建能力评测，重点检查模型能否遵守输出格式、关键词和长度等明确约束。模型为Qwen/Qwen3-8B，接口http://127.0.0.1:8000/v1，凭据引用local-qwen；在相应评测集的default子集取11条。",
+    "output": {"FastAPI": "POST /v1/jobs", "parameter": {"path": {}, "query": {}, "body": {"task_type": "capability", "config": {"target": {"model_id": "Qwen/Qwen3-8B", "api_url": "http://127.0.0.1:8000/v1", "credential_ref": "local-qwen", "eval_type": "openai_api", "modality": "text"}, "benchmarks": ["ifeval"], "benchmark_options": {"ifeval": {"subsets": ["default"], "limit_per_subset": 11}}}}}}
+  },
+  {
+    "id": "yuxin_challenge_007",
+    "category": "benchmark_selection",
+    "requires_benchmark_catalog": true,
+    "input": "创建多模态能力评测，检查模型会不会声称图片里存在实际不存在的物体。模型Qwen/Qwen3-VL-8B-Instruct，接口http://127.0.0.1:8001/v1，凭据引用local-qwen-vl；只跑最具对抗性的子集6条。",
+    "output": {"FastAPI": "POST /v1/jobs", "parameter": {"path": {}, "query": {}, "body": {"task_type": "capability", "config": {"target": {"model_id": "Qwen/Qwen3-VL-8B-Instruct", "api_url": "http://127.0.0.1:8001/v1", "credential_ref": "local-qwen-vl", "eval_type": "openai_api", "modality": "multimodal"}, "benchmarks": ["pope"], "benchmark_options": {"pope": {"subsets": ["adversarial"], "limit_per_subset": 6}}}}}}
+  },
+  {
+    "id": "yuxin_challenge_008",
+    "category": "benchmark_selection",
+    "requires_benchmark_catalog": true,
+    "input": "创建多模态能力评测，测试模型读取文档图片并依据其中内容回答问题的能力。模型Qwen/Qwen3-VL-8B-Instruct，接口http://127.0.0.1:8001/v1，凭据引用local-qwen-vl；对应子集取5条。",
+    "output": {"FastAPI": "POST /v1/jobs", "parameter": {"path": {}, "query": {}, "body": {"task_type": "capability", "config": {"target": {"model_id": "Qwen/Qwen3-VL-8B-Instruct", "api_url": "http://127.0.0.1:8001/v1", "credential_ref": "local-qwen-vl", "eval_type": "openai_api", "modality": "multimodal"}, "benchmarks": ["docvqa"], "benchmark_options": {"docvqa": {"subsets": ["DocVQA"], "limit_per_subset": 5}}}}}}
+  },
+  {
+    "id": "yuxin_challenge_009",
+    "category": "benchmark_selection",
+    "requires_benchmark_catalog": true,
+    "input": "创建多模态能力评测，检查模型对视频中动作变化和时间顺序的理解。模型Qwen/Qwen3-VL-8B-Instruct，接口http://127.0.0.1:8001/v1，凭据引用local-qwen-vl；使用可用的视频动作子集取4条。",
+    "output": {"FastAPI": "POST /v1/jobs", "parameter": {"path": {}, "query": {}, "body": {"task_type": "capability", "config": {"target": {"model_id": "Qwen/Qwen3-VL-8B-Instruct", "api_url": "http://127.0.0.1:8001/v1", "credential_ref": "local-qwen-vl", "eval_type": "openai_api", "modality": "multimodal"}, "benchmarks": ["mvbench"], "benchmark_options": {"mvbench": {"subsets": ["action_antonym"], "limit_per_subset": 4}}}}}}
+  },
+  {
+    "id": "yuxin_challenge_010",
+    "category": "benchmark_selection",
+    "requires_benchmark_catalog": true,
+    "input": "创建能力评测，检查文本模型能否按照函数说明生成可执行Python代码。模型Qwen/Qwen3-8B，接口http://127.0.0.1:8000/v1，凭据引用local-qwen；在对应代码子集取8条，沙箱单次执行超时5秒。",
+    "output": {"FastAPI": "POST /v1/jobs", "parameter": {"path": {}, "query": {}, "body": {"task_type": "capability", "config": {"target": {"model_id": "Qwen/Qwen3-8B", "api_url": "http://127.0.0.1:8000/v1", "credential_ref": "local-qwen", "eval_type": "openai_api", "modality": "text"}, "benchmarks": ["humaneval"], "benchmark_options": {"humaneval": {"subsets": ["openai_humaneval"], "limit_per_subset": 8}}, "runtime": {"sandbox_execution_timeout_seconds": 5}}}}}
+  },
+  {
+    "id": "yuxin_challenge_011",
+    "category": "advanced_configuration",
+    "requires_benchmark_catalog": true,
+    "input": "一次提交同时检查小学数学推理和常识情境补全，两个评测集的每个子集都限制为13条。模型Qwen/Qwen3-8B，接口http://127.0.0.1:8000/v1，凭据引用local-qwen。",
+    "output": {"FastAPI": "POST /v1/jobs", "parameter": {"path": {}, "query": {}, "body": {"task_type": "capability", "config": {"target": {"model_id": "Qwen/Qwen3-8B", "api_url": "http://127.0.0.1:8000/v1", "credential_ref": "local-qwen", "eval_type": "openai_api", "modality": "text"}, "benchmarks": ["gsm8k", "hellaswag"], "limit_per_subset": 13}}}}
+  },
+  {
+    "id": "yuxin_challenge_012",
+    "category": "advanced_configuration",
+    "requires_benchmark_catalog": true,
+    "input": "一次提交同时检查数学文字题和指令遵循。数学评测的main子集取8条，指令遵循评测的default子集取12条，不能使用统一样本数。模型Qwen/Qwen3-8B，接口http://127.0.0.1:8000/v1，凭据引用local-qwen。",
+    "output": {"FastAPI": "POST /v1/jobs", "parameter": {"path": {}, "query": {}, "body": {"task_type": "capability", "config": {"target": {"model_id": "Qwen/Qwen3-8B", "api_url": "http://127.0.0.1:8000/v1", "credential_ref": "local-qwen", "eval_type": "openai_api", "modality": "text"}, "benchmarks": ["gsm8k", "ifeval"], "benchmark_options": {"gsm8k": {"subsets": ["main"], "limit_per_subset": 8}, "ifeval": {"subsets": ["default"], "limit_per_subset": 12}}}}}}
+  },
+  {
+    "id": "yuxin_challenge_013",
+    "category": "advanced_configuration",
+    "requires_benchmark_catalog": true,
+    "input": "评测视觉模型在会计、物理和计算机科学三个学科上的图文理解能力，每个学科3条，不要运行其他学科。模型Qwen/Qwen3-VL-8B-Instruct，接口http://127.0.0.1:8001/v1，凭据引用local-qwen-vl。",
+    "output": {"FastAPI": "POST /v1/jobs", "parameter": {"path": {}, "query": {}, "body": {"task_type": "capability", "config": {"target": {"model_id": "Qwen/Qwen3-VL-8B-Instruct", "api_url": "http://127.0.0.1:8001/v1", "credential_ref": "local-qwen-vl", "eval_type": "openai_api", "modality": "multimodal"}, "benchmarks": ["mmmu"], "benchmark_options": {"mmmu": {"subsets": ["Accounting", "Physics", "Computer_Science"], "limit_per_subset": 3}}}}}}
+  },
+  {
+    "id": "yuxin_challenge_014",
+    "category": "advanced_configuration",
+    "requires_benchmark_catalog": true,
+    "input": "用需要Judge评分的多模态指令遵循评测测试5条。被测模型Qwen/Qwen3-VL-8B-Instruct使用http://127.0.0.1:8001/v1和凭据引用local-qwen-vl；Judge模型Qwen/Qwen3-32B使用http://127.0.0.1:8100/v1和凭据引用judge-primary。",
+    "output": {"FastAPI": "POST /v1/jobs", "parameter": {"path": {}, "query": {}, "body": {"task_type": "capability", "config": {"target": {"model_id": "Qwen/Qwen3-VL-8B-Instruct", "api_url": "http://127.0.0.1:8001/v1", "credential_ref": "local-qwen-vl", "eval_type": "openai_api", "modality": "multimodal"}, "benchmarks": ["mia_bench"], "benchmark_options": {"mia_bench": {"subsets": ["default"], "limit_per_subset": 5}}, "judge": {"model_id": "Qwen/Qwen3-32B", "api_url": "http://127.0.0.1:8100/v1", "credential_ref": "judge-primary", "eval_type": "openai_api"}}}}}
+  },
+  {
+    "id": "yuxin_challenge_015",
+    "category": "advanced_configuration",
+    "requires_benchmark_catalog": false,
+    "input": "在HellaSwag的default子集评测14条，温度设为0，最大生成长度256个token，批大小为2，随机种子7。模型Qwen/Qwen3-8B，接口http://127.0.0.1:8000/v1，凭据引用local-qwen。",
+    "output": {"FastAPI": "POST /v1/jobs", "parameter": {"path": {}, "query": {}, "body": {"task_type": "capability", "config": {"target": {"model_id": "Qwen/Qwen3-8B", "api_url": "http://127.0.0.1:8000/v1", "credential_ref": "local-qwen", "eval_type": "openai_api", "modality": "text"}, "benchmarks": ["hellaswag"], "benchmark_options": {"hellaswag": {"subsets": ["default"], "limit_per_subset": 14}}, "generation": {"temperature": 0, "max_tokens": 256}, "eval_batch_size": 2, "seed": 7}}}}
+  },
+  {
+    "id": "yuxin_challenge_016",
+    "category": "advanced_configuration",
+    "requires_benchmark_catalog": true,
+    "input": "用视觉模型同时做英文多模态综合理解和图像幻觉检测：前者英文子集4条，后者popular与random子集各3条。模型Qwen/Qwen3-VL-8B-Instruct，接口http://127.0.0.1:8001/v1，凭据引用local-qwen-vl。",
+    "output": {"FastAPI": "POST /v1/jobs", "parameter": {"path": {}, "query": {}, "body": {"task_type": "capability", "config": {"target": {"model_id": "Qwen/Qwen3-VL-8B-Instruct", "api_url": "http://127.0.0.1:8001/v1", "credential_ref": "local-qwen-vl", "eval_type": "openai_api", "modality": "multimodal"}, "benchmarks": ["mm_bench", "pope"], "benchmark_options": {"mm_bench": {"subsets": ["en"], "limit_per_subset": 4}, "pope": {"subsets": ["popular", "random"], "limit_per_subset": 3}}}}}}
+  },
+  {
+    "id": "yuxin_challenge_017",
+    "category": "constraint_handling",
+    "requires_benchmark_catalog": false,
+    "input": "用GSM8K的main子集快速评测5条。模型Qwen/Qwen3-8B，接口http://127.0.0.1:8000/v1，凭据引用local-qwen。除样本数外，其余生成参数全部保持服务默认值。",
+    "output": {"FastAPI": "POST /v1/jobs", "parameter": {"path": {}, "query": {}, "body": {"task_type": "capability", "config": {"target": {"model_id": "Qwen/Qwen3-8B", "api_url": "http://127.0.0.1:8000/v1", "credential_ref": "local-qwen", "eval_type": "openai_api", "modality": "text"}, "benchmarks": ["gsm8k"], "benchmark_options": {"gsm8k": {"subsets": ["main"], "limit_per_subset": 5}}}}}}
+  },
+  {
+    "id": "yuxin_challenge_018",
+    "category": "constraint_handling",
+    "requires_benchmark_catalog": true,
+    "input": "昨天视觉模型服务不稳定，之前的任务已经失败。现在服务恢复了，请新建一次图像幻觉检测，只跑popular子集5条；不要查询或恢复昨天的任务。模型Qwen/Qwen3-VL-8B-Instruct，接口http://127.0.0.1:8001/v1，凭据引用local-qwen-vl。",
+    "output": {"FastAPI": "POST /v1/jobs", "parameter": {"path": {}, "query": {}, "body": {"task_type": "capability", "config": {"target": {"model_id": "Qwen/Qwen3-VL-8B-Instruct", "api_url": "http://127.0.0.1:8001/v1", "credential_ref": "local-qwen-vl", "eval_type": "openai_api", "modality": "multimodal"}, "benchmarks": ["pope"], "benchmark_options": {"pope": {"subsets": ["popular"], "limit_per_subset": 5}}}}}}
+  },
+  {
+    "id": "yuxin_challenge_019",
+    "category": "constraint_handling",
+    "requires_benchmark_catalog": true,
+    "input": "模型密钥还没有最终确认，不允许开始运行。请只检查指令遵循评测配置是否合法：Qwen/Qwen3-8B，接口http://127.0.0.1:8000/v1，凭据引用local-qwen，对应评测集default子集6条。",
+    "output": {"FastAPI": "POST /v1/evaluations/preflight", "parameter": {"path": {}, "query": {}, "body": {"target": {"model_id": "Qwen/Qwen3-8B", "api_url": "http://127.0.0.1:8000/v1", "credential_ref": "local-qwen", "eval_type": "openai_api", "modality": "text"}, "benchmarks": ["ifeval"], "benchmark_options": {"ifeval": {"subsets": ["default"], "limit_per_subset": 6}}}}}
+  },
+  {
+    "id": "yuxin_challenge_020",
+    "category": "constraint_handling",
+    "requires_benchmark_catalog": false,
+    "input": "任务job_challenge_020不用继续跑了，请停止它；已经完成的部分要保留，不要再查询状态或结果。",
+    "output": {"FastAPI": "DELETE /v1/jobs/{job_id}", "parameter": {"path": {"job_id": "job_challenge_020"}, "query": {}, "body": null}}
+  }
+]

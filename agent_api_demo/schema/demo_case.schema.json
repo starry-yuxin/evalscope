@@ -8,7 +8,7 @@
   "properties": {
     "id": {
       "type": "string",
-      "pattern": "^yuxin_[0-9]{3}$"
+      "pattern": "^yuxin_(challenge_)?[0-9]{3}$"
     },
     "category": {
       "type": "string",
@@ -18,7 +18,9 @@
         "basic_submission",
         "benchmark_selection",
         "advanced_configuration",
-        "job_lifecycle"
+        "job_lifecycle",
+        "api_disambiguation",
+        "constraint_handling"
       ]
     },
     "requires_benchmark_catalog": {

@@ -16,10 +16,13 @@ from evalscope.agent_api.service.app import app
 from evalscope.agent_api.service.schemas import HttpEvaluationRequest, JobRequest
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA_PATH = ROOT / 'data' / 'yuxin_20.json'
+DATA_PATHS = [
+    ROOT / 'data' / 'yuxin_20.json',
+    ROOT / 'data' / 'yuxin_challenge_20.json',
+]
 CATALOG_PATH = ROOT / 'resources' / 'benchmark_catalog.json'
 REPORT_PATH = ROOT / 'validation' / 'validation_report.md'
-CASE_ID_RE = re.compile(r'^yuxin_[0-9]{3}$')
+CASE_ID_RE = re.compile(r'^yuxin_(challenge_)?[0-9]{3}$')
 ALLOWED_CATEGORIES = {
     'benchmark_discovery',
     'preflight',
@@ -27,6 +30,8 @@ ALLOWED_CATEGORIES = {
     'benchmark_selection',
     'advanced_configuration',
     'job_lifecycle',
+    'api_disambiguation',
+    'constraint_handling',
 }
 
 
@@ -125,23 +130,25 @@ def validate_parameter_locations(case: dict[str, Any], openapi: dict[str, Any], 
         errors.append(f'{case_id}: API does not accept a request body')
 
 
-def validate_demo() -> tuple[list[str], Counter[str]]:
-    cases = load_json(DATA_PATH)
-    catalog = load_json(CATALOG_PATH)
+def validate_dataset(
+    data_path: Path,
+    catalog: list[dict[str, Any]],
+    openapi: dict[str, Any],
+) -> tuple[list[str], Counter[str]]:
+    cases = load_json(data_path)
     errors: list[str] = []
     counts: Counter[str] = Counter()
 
     if not isinstance(cases, list):
-        return ['dataset root must be an array'], counts
+        return [f'{data_path.name}: dataset root must be an array'], counts
     if len(cases) != 20:
-        errors.append(f'expected 20 cases, found {len(cases)}')
+        errors.append(f'{data_path.name}: expected 20 cases, found {len(cases)}')
 
     ids = [case.get('id') for case in cases if isinstance(case, dict)]
     duplicate_ids = [case_id for case_id, count in Counter(ids).items() if count > 1]
     if duplicate_ids:
         errors.append(f'duplicate ids: {duplicate_ids}')
 
-    openapi = app.openapi()
     api_set = {
         f'{method.upper()} {path}'
         for path, methods in openapi['paths'].items()
@@ -180,7 +187,28 @@ def validate_demo() -> tuple[list[str], Counter[str]]:
     return errors, counts
 
 
-def write_report(errors: list[str], counts: Counter[str]) -> None:
+def validate_demo() -> tuple[list[str], dict[str, Counter[str]]]:
+    catalog = load_json(CATALOG_PATH)
+    openapi = app.openapi()
+    all_errors: list[str] = []
+    counts_by_file: dict[str, Counter[str]] = {}
+    all_ids: list[str] = []
+
+    for data_path in DATA_PATHS:
+        errors, counts = validate_dataset(data_path, catalog, openapi)
+        all_errors.extend(errors)
+        counts_by_file[data_path.name] = counts
+        cases = load_json(data_path)
+        if isinstance(cases, list):
+            all_ids.extend(case.get('id') for case in cases if isinstance(case, dict))
+
+    duplicate_ids = [case_id for case_id, count in Counter(all_ids).items() if count > 1]
+    if duplicate_ids:
+        all_errors.append(f'duplicate ids across datasets: {duplicate_ids}')
+    return all_errors, counts_by_file
+
+
+def write_report(errors: list[str], counts_by_file: dict[str, Counter[str]]) -> None:
     REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
     status = '通过' if not errors else '失败'
     lines = [
@@ -188,24 +216,22 @@ def write_report(errors: list[str], counts: Counter[str]) -> None:
         '',
         f'- 验证时间（UTC）：{datetime.now(timezone.utc).isoformat()}',
         f'- Git revision：`{git_revision()}`',
-        '- 数据文件：`data/yuxin_20.json`',
-        '- 预期题目数：20',
+        '- 数据文件：`data/yuxin_20.json`、`data/yuxin_challenge_20.json`',
+        '- 预期题目数：40（基础集 20 + 挑战集 20）',
         f'- 自动验证结果：**{status}**',
         '',
-        '## 分类统计',
-        '',
-        '| 分类 | 数量 |',
-        '|---|---:|',
     ]
-    for category in sorted(counts):
-        lines.append(f'| `{category}` | {counts[category]} |')
+    for filename, counts in counts_by_file.items():
+        lines.extend(['', f'## 分类统计：`{filename}`', '', '| 分类 | 数量 |', '|---|---:|'])
+        for category in sorted(counts):
+            lines.append(f'| `{category}` | {counts[category]} |')
     lines.extend(['', '## 自动检查', ''])
     if errors:
         lines.extend(f'- [失败] {error}' for error in errors)
     else:
         lines.extend(
             [
-                '- [通过] JSON 可解析且恰好包含 20 条数据。',
+                '- [通过] 两个 JSON 均可解析且各自恰好包含 20 条数据。',
                 '- [通过] ID 唯一且符合命名约定。',
                 '- [通过] API 方法与路径存在于当前 OpenAPI。',
                 '- [通过] POST 请求体通过当前 Pydantic 模型校验。',
@@ -220,7 +246,7 @@ def write_report(errors: list[str], counts: Counter[str]) -> None:
             '',
             '- 第一版只验证单轮 Prompt 到单个 FastAPI 调用的静态映射。',
             '- Benchmark 选择题要求测试框架同时提供 `benchmark_catalog.json`。',
-            '- 本报告不代表 20 条任务均进行了真实模型推理。',
+            '- 本报告不代表 40 条任务均进行了真实模型推理。',
             '- 正式交付前建议抽取提交、Judge、VLM、事件和取消等代表性用例做小规模验证。',
             '',
         ]
@@ -229,13 +255,13 @@ def write_report(errors: list[str], counts: Counter[str]) -> None:
 
 
 def main() -> None:
-    errors, counts = validate_demo()
-    write_report(errors, counts)
+    errors, counts_by_file = validate_demo()
+    write_report(errors, counts_by_file)
     if errors:
         for error in errors:
             print(f'ERROR: {error}')
         raise SystemExit(1)
-    print('validated 20 Agent API demo cases')
+    print('validated 40 Agent API demo cases (20 basic + 20 challenge)')
 
 
 if __name__ == '__main__':
