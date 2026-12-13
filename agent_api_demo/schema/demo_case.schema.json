@@ -8,7 +8,7 @@
   "properties": {
     "id": {
       "type": "string",
-      "pattern": "^yuxin_(challenge_)?[0-9]{3}$"
+      "pattern": "^(yuxin_(challenge_)?|zhq_data_)[0-9]{3}$"
     },
     "category": {
       "type": "string",

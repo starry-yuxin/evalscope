@@ -21,10 +21,12 @@ agent_api_demo/
 ├── README.md
 ├── data/yuxin_20.json
 ├── data/yuxin_challenge_20.json
+├── data/zhq_data.json
 ├── resources/openapi.json
 ├── resources/benchmark_catalog.json
 ├── schema/demo_case.schema.json
 ├── scripts/generate_resources.py
+├── scripts/generate_zhq_data.py
 ├── scripts/validate_demo.py
 └── validation/validation_report.md
 ```
@@ -71,7 +73,13 @@ agent_api_demo/
 `yuxin_challenge_20.json` 是挑战集，在保持单轮、单 API 和唯一标准答案的前提下，增加相似
 API 辨别、隐式 Benchmark 选择、复杂参数绑定、约束遵循和背景干扰。
 
-20 条数据由五部分组成：
+`zhq_data.json` 包含 20 条能力评测提交样例，覆盖目录中已验证的 12 个 Benchmark。
+每条请求对应一次 `POST /v1/jobs`。其中 001–008 直接指定评测集，009–014 需要根据目录选择评测集，
+015–020 测试多子集、跨评测集或运行参数。部分场景取材于 `evalscope/benchmarks/_meta/` 中的
+`sample_example`，用于说明题型。实际取样由子集和数量决定，不保证包含举例的原题。
+模型地址和凭据引用是本地示例。运行 `python agent_api_demo/scripts/generate_zhq_data.py` 可重新生成该文件。
+
+基础集的 20 条数据由五部分组成：
 
 | 范围 | 数量 | ID |
 |---|---:|---|
@@ -102,6 +110,6 @@ PYTHONPATH="$PWD" <VENV>/bin/python agent_api_demo/scripts/generate_resources.py
 PYTHONPATH="$PWD" <VENV>/bin/python agent_api_demo/scripts/validate_demo.py
 ```
 
-验证器检查 JSON 结构、ID、API、参数位置、Pydantic 请求模型、Benchmark 与子集，并生成
+验证器检查 JSON 结构、跨文件 ID/输入/答案唯一性、API、参数位置、Pydantic 请求模型、Benchmark 与子集，并生成
 `validation/validation_report.md`。真实模型评测不属于本验证器职责；正式交付前可抽取少量提交题
 进行预检或小样本冒烟验证。

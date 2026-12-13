@@ -13,16 +13,17 @@ from typing import Any
 from pydantic import TypeAdapter, ValidationError
 
 from evalscope.agent_api.service.app import app
-from evalscope.agent_api.service.schemas import HttpEvaluationRequest, JobRequest
+from evalscope.agent_api.service.schemas import HttpEvaluationRequest, JobRequest, PartialCancellationRequest
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA_PATHS = [
-    ROOT / 'data' / 'yuxin_20.json',
-    ROOT / 'data' / 'yuxin_challenge_20.json',
-]
+DATA_PATHS = {
+    ROOT / 'data' / 'yuxin_20.json': 20,
+    ROOT / 'data' / 'yuxin_challenge_20.json': 20,
+    ROOT / 'data' / 'zhq_data.json': 20,
+}
 CATALOG_PATH = ROOT / 'resources' / 'benchmark_catalog.json'
 REPORT_PATH = ROOT / 'validation' / 'validation_report.md'
-CASE_ID_RE = re.compile(r'^yuxin_(challenge_)?[0-9]{3}$')
+CASE_ID_RE = re.compile(r'^(yuxin_(challenge_)?|zhq_data_)[0-9]{3}$')
 ALLOWED_CATEGORIES = {
     'benchmark_discovery',
     'preflight',
@@ -95,8 +96,10 @@ def validate_request_body(case: dict[str, Any], errors: list[str]) -> None:
     try:
         if api == 'POST /v1/jobs':
             TypeAdapter(JobRequest).validate_python(body)
-        elif api == 'POST /v1/evaluations/preflight':
+        elif api in {'POST /v1/evaluations', 'POST /v1/evaluations/preflight'}:
             HttpEvaluationRequest.model_validate(body)
+        elif api == 'POST /v1/evaluations/{job_id}/cancellations':
+            PartialCancellationRequest.model_validate(body)
     except ValidationError as exc:
         errors.append(f'{case_id}: request body validation failed: {exc}')
 
@@ -132,6 +135,7 @@ def validate_parameter_locations(case: dict[str, Any], openapi: dict[str, Any], 
 
 def validate_dataset(
     data_path: Path,
+    expected_count: int,
     catalog: list[dict[str, Any]],
     openapi: dict[str, Any],
 ) -> tuple[list[str], Counter[str]]:
@@ -141,8 +145,8 @@ def validate_dataset(
 
     if not isinstance(cases, list):
         return [f'{data_path.name}: dataset root must be an array'], counts
-    if len(cases) != 20:
-        errors.append(f'{data_path.name}: expected 20 cases, found {len(cases)}')
+    if len(cases) != expected_count:
+        errors.append(f'{data_path.name}: expected {expected_count} cases, found {len(cases)}')
 
     ids = [case.get('id') for case in cases if isinstance(case, dict)]
     duplicate_ids = [case_id for case_id, count in Counter(ids).items() if count > 1]
@@ -173,6 +177,8 @@ def validate_dataset(
         validate_request_body(case, errors)
 
         body = case['output']['parameter']['body']
+        if isinstance(body, dict) and body.get('task_type') in {'agent', 'performance'}:
+            continue
         benchmarks, options = collect_benchmarks(body)
         for benchmark_id in benchmarks:
             info = catalog_by_id.get(benchmark_id)
@@ -193,18 +199,32 @@ def validate_demo() -> tuple[list[str], dict[str, Counter[str]]]:
     all_errors: list[str] = []
     counts_by_file: dict[str, Counter[str]] = {}
     all_ids: list[str] = []
+    all_inputs: list[str] = []
+    all_outputs: list[str] = []
 
-    for data_path in DATA_PATHS:
-        errors, counts = validate_dataset(data_path, catalog, openapi)
+    for data_path, expected_count in DATA_PATHS.items():
+        errors, counts = validate_dataset(data_path, expected_count, catalog, openapi)
         all_errors.extend(errors)
         counts_by_file[data_path.name] = counts
         cases = load_json(data_path)
         if isinstance(cases, list):
             all_ids.extend(case.get('id') for case in cases if isinstance(case, dict))
+            all_inputs.extend(case.get('input') for case in cases if isinstance(case, dict))
+            all_outputs.extend(
+                json.dumps(case.get('output'), ensure_ascii=False, sort_keys=True)
+                for case in cases
+                if isinstance(case, dict)
+            )
 
     duplicate_ids = [case_id for case_id, count in Counter(all_ids).items() if count > 1]
     if duplicate_ids:
         all_errors.append(f'duplicate ids across datasets: {duplicate_ids}')
+    duplicate_inputs = [value for value, count in Counter(all_inputs).items() if count > 1]
+    if duplicate_inputs:
+        all_errors.append(f'duplicate inputs across datasets: {duplicate_inputs}')
+    duplicate_outputs = [value for value, count in Counter(all_outputs).items() if count > 1]
+    if duplicate_outputs:
+        all_errors.append(f'duplicate outputs across datasets: {duplicate_outputs}')
     return all_errors, counts_by_file
 
 
@@ -216,8 +236,8 @@ def write_report(errors: list[str], counts_by_file: dict[str, Counter[str]]) -> 
         '',
         f'- 验证时间（UTC）：{datetime.now(timezone.utc).isoformat()}',
         f'- Git revision：`{git_revision()}`',
-        '- 数据文件：`data/yuxin_20.json`、`data/yuxin_challenge_20.json`',
-        '- 预期题目数：40（基础集 20 + 挑战集 20）',
+        '- 数据文件：`data/yuxin_20.json`、`data/yuxin_challenge_20.json`、`data/zhq_data.json`',
+        '- 预期题目数：60（基础集 20 + 挑战集 20 + 扩展集 20）',
         f'- 自动验证结果：**{status}**',
         '',
     ]
@@ -231,8 +251,8 @@ def write_report(errors: list[str], counts_by_file: dict[str, Counter[str]]) -> 
     else:
         lines.extend(
             [
-                '- [通过] 两个 JSON 均可解析且各自恰好包含 20 条数据。',
-                '- [通过] ID 唯一且符合命名约定。',
+                '- [通过] 三个 JSON 均可解析且各包含 20 条数据。',
+                '- [通过] ID、自然语言输入和完整标准答案在三份数据中均不重复。',
                 '- [通过] API 方法与路径存在于当前 OpenAPI。',
                 '- [通过] POST 请求体通过当前 Pydantic 模型校验。',
                 '- [通过] Benchmark 均为当前已验证条目。',
@@ -246,12 +266,12 @@ def write_report(errors: list[str], counts_by_file: dict[str, Counter[str]]) -> 
             '',
             '- 第一版只验证单轮 Prompt 到单个 FastAPI 调用的静态映射。',
             '- Benchmark 选择题要求测试框架同时提供 `benchmark_catalog.json`。',
-            '- 本报告不代表 40 条任务均进行了真实模型推理。',
+            '- 本报告不代表 60 条任务均进行了真实模型推理。',
             '- 正式交付前建议抽取提交、Judge、VLM、事件和取消等代表性用例做小规模验证。',
             '',
         ]
     )
-    REPORT_PATH.write_text('\n'.join(lines), encoding='utf-8')
+    REPORT_PATH.write_text('\n'.join(lines), encoding='utf-8', newline='\n')
 
 
 def main() -> None:
@@ -261,7 +281,7 @@ def main() -> None:
         for error in errors:
             print(f'ERROR: {error}')
         raise SystemExit(1)
-    print('validated 40 Agent API demo cases (20 basic + 20 challenge)')
+    print('validated 60 Agent API demo cases (20 basic + 20 challenge + 20 additional)')
 
 
 if __name__ == '__main__':
