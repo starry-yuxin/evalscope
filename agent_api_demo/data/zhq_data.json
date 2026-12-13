@@ -1,0 +1,777 @@
+[
+  {
+    "id": "zhq_data_001",
+    "category": "basic_submission",
+    "requires_benchmark_catalog": false,
+    "input": "提交一个能力评测任务，使用GSM8K的main子集评测18条小学数学应用题。通过OpenAI兼容接口http://127.0.0.1:8000/v1调用文本模型Qwen/Qwen3-8B，凭据引用为local-qwen。",
+    "output": {
+      "FastAPI": "POST /v1/jobs",
+      "parameter": {
+        "path": {},
+        "query": {},
+        "body": {
+          "task_type": "capability",
+          "config": {
+            "target": {
+              "model_id": "Qwen/Qwen3-8B",
+              "api_url": "http://127.0.0.1:8000/v1",
+              "credential_ref": "local-qwen",
+              "eval_type": "openai_api",
+              "modality": "text"
+            },
+            "benchmarks": [
+              "gsm8k"
+            ],
+            "benchmark_options": {
+              "gsm8k": {
+                "subsets": [
+                  "main"
+                ],
+                "limit_per_subset": 18
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "zhq_data_002",
+    "category": "basic_submission",
+    "requires_benchmark_catalog": false,
+    "input": "使用HellaSwag的default子集评测12条样本，测试模型从四个选项中选出合理情境续写的能力。通过OpenAI兼容接口http://127.0.0.1:8000/v1调用文本模型Qwen/Qwen3-8B，凭据引用为local-qwen。",
+    "output": {
+      "FastAPI": "POST /v1/jobs",
+      "parameter": {
+        "path": {},
+        "query": {},
+        "body": {
+          "task_type": "capability",
+          "config": {
+            "target": {
+              "model_id": "Qwen/Qwen3-8B",
+              "api_url": "http://127.0.0.1:8000/v1",
+              "credential_ref": "local-qwen",
+              "eval_type": "openai_api",
+              "modality": "text"
+            },
+            "benchmarks": [
+              "hellaswag"
+            ],
+            "benchmark_options": {
+              "hellaswag": {
+                "subsets": [
+                  "default"
+                ],
+                "limit_per_subset": 12
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "zhq_data_003",
+    "category": "basic_submission",
+    "requires_benchmark_catalog": false,
+    "input": "使用IFEval的default子集评测16条样本，检查模型能否同时遵守字数、标点和标题格式等约束。通过OpenAI兼容接口http://127.0.0.1:8000/v1调用文本模型Qwen/Qwen3-8B，凭据引用为local-qwen。",
+    "output": {
+      "FastAPI": "POST /v1/jobs",
+      "parameter": {
+        "path": {},
+        "query": {},
+        "body": {
+          "task_type": "capability",
+          "config": {
+            "target": {
+              "model_id": "Qwen/Qwen3-8B",
+              "api_url": "http://127.0.0.1:8000/v1",
+              "credential_ref": "local-qwen",
+              "eval_type": "openai_api",
+              "modality": "text"
+            },
+            "benchmarks": [
+              "ifeval"
+            ],
+            "benchmark_options": {
+              "ifeval": {
+                "subsets": [
+                  "default"
+                ],
+                "limit_per_subset": 16
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "zhq_data_004",
+    "category": "basic_submission",
+    "requires_benchmark_catalog": false,
+    "input": "提交一个长文本阅读理解评测任务，使用LongBench V2的short子集评测3条样本。通过OpenAI兼容接口http://127.0.0.1:8000/v1调用文本模型Qwen/Qwen3-8B，凭据引用为local-qwen。",
+    "output": {
+      "FastAPI": "POST /v1/jobs",
+      "parameter": {
+        "path": {},
+        "query": {},
+        "body": {
+          "task_type": "capability",
+          "config": {
+            "target": {
+              "model_id": "Qwen/Qwen3-8B",
+              "api_url": "http://127.0.0.1:8000/v1",
+              "credential_ref": "local-qwen",
+              "eval_type": "openai_api",
+              "modality": "text"
+            },
+            "benchmarks": [
+              "longbench_v2"
+            ],
+            "benchmark_options": {
+              "longbench_v2": {
+                "subsets": [
+                  "short"
+                ],
+                "limit_per_subset": 3
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "zhq_data_005",
+    "category": "basic_submission",
+    "requires_benchmark_catalog": false,
+    "input": "使用HumanEval的openai_humaneval子集评测6条样本，测试模型根据函数签名和注释补全Python函数的能力。通过OpenAI兼容接口http://127.0.0.1:8000/v1调用文本模型Qwen/Qwen3-8B，凭据引用为local-qwen。",
+    "output": {
+      "FastAPI": "POST /v1/jobs",
+      "parameter": {
+        "path": {},
+        "query": {},
+        "body": {
+          "task_type": "capability",
+          "config": {
+            "target": {
+              "model_id": "Qwen/Qwen3-8B",
+              "api_url": "http://127.0.0.1:8000/v1",
+              "credential_ref": "local-qwen",
+              "eval_type": "openai_api",
+              "modality": "text"
+            },
+            "benchmarks": [
+              "humaneval"
+            ],
+            "benchmark_options": {
+              "humaneval": {
+                "subsets": [
+                  "openai_humaneval"
+                ],
+                "limit_per_subset": 6
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "zhq_data_006",
+    "category": "basic_submission",
+    "requires_benchmark_catalog": false,
+    "input": "提交一个多模态能力评测任务，使用DocVQA的DocVQA子集评测8条样本，检查模型能否从文档图片中读取指定年份的数据。通过OpenAI兼容接口http://127.0.0.1:8001/v1调用多模态模型Qwen/Qwen3-VL-8B-Instruct，凭据引用为local-qwen-vl。",
+    "output": {
+      "FastAPI": "POST /v1/jobs",
+      "parameter": {
+        "path": {},
+        "query": {},
+        "body": {
+          "task_type": "capability",
+          "config": {
+            "target": {
+              "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+              "api_url": "http://127.0.0.1:8001/v1",
+              "credential_ref": "local-qwen-vl",
+              "eval_type": "openai_api",
+              "modality": "multimodal"
+            },
+            "benchmarks": [
+              "docvqa"
+            ],
+            "benchmark_options": {
+              "docvqa": {
+                "subsets": [
+                  "DocVQA"
+                ],
+                "limit_per_subset": 8
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "zhq_data_007",
+    "category": "basic_submission",
+    "requires_benchmark_catalog": false,
+    "input": "使用MMBench的cn子集评测10条中文图文选择题。通过OpenAI兼容接口http://127.0.0.1:8001/v1调用多模态模型Qwen/Qwen3-VL-8B-Instruct，凭据引用为local-qwen-vl。",
+    "output": {
+      "FastAPI": "POST /v1/jobs",
+      "parameter": {
+        "path": {},
+        "query": {},
+        "body": {
+          "task_type": "capability",
+          "config": {
+            "target": {
+              "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+              "api_url": "http://127.0.0.1:8001/v1",
+              "credential_ref": "local-qwen-vl",
+              "eval_type": "openai_api",
+              "modality": "multimodal"
+            },
+            "benchmarks": [
+              "mm_bench"
+            ],
+            "benchmark_options": {
+              "mm_bench": {
+                "subsets": [
+                  "cn"
+                ],
+                "limit_per_subset": 10
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "zhq_data_008",
+    "category": "basic_submission",
+    "requires_benchmark_catalog": false,
+    "input": "使用MMMU的Accounting子集评测5条样本，测试模型结合图表解答会计问题的能力。通过OpenAI兼容接口http://127.0.0.1:8001/v1调用多模态模型Qwen/Qwen3-VL-8B-Instruct，凭据引用为local-qwen-vl。",
+    "output": {
+      "FastAPI": "POST /v1/jobs",
+      "parameter": {
+        "path": {},
+        "query": {},
+        "body": {
+          "task_type": "capability",
+          "config": {
+            "target": {
+              "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+              "api_url": "http://127.0.0.1:8001/v1",
+              "credential_ref": "local-qwen-vl",
+              "eval_type": "openai_api",
+              "modality": "multimodal"
+            },
+            "benchmarks": [
+              "mmmu"
+            ],
+            "benchmark_options": {
+              "mmmu": {
+                "subsets": [
+                  "Accounting"
+                ],
+                "limit_per_subset": 5
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "zhq_data_009",
+    "category": "benchmark_selection",
+    "requires_benchmark_catalog": true,
+    "input": "提交一个多模态能力评测任务，检查模型是否会把图中不存在的物体判断为存在，使用对应评测集的popular子集评测20条样本。通过OpenAI兼容接口http://127.0.0.1:8001/v1调用多模态模型Qwen/Qwen3-VL-8B-Instruct，凭据引用为local-qwen-vl。",
+    "output": {
+      "FastAPI": "POST /v1/jobs",
+      "parameter": {
+        "path": {},
+        "query": {},
+        "body": {
+          "task_type": "capability",
+          "config": {
+            "target": {
+              "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+              "api_url": "http://127.0.0.1:8001/v1",
+              "credential_ref": "local-qwen-vl",
+              "eval_type": "openai_api",
+              "modality": "multimodal"
+            },
+            "benchmarks": [
+              "pope"
+            ],
+            "benchmark_options": {
+              "pope": {
+                "subsets": [
+                  "popular"
+                ],
+                "limit_per_subset": 20
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "zhq_data_010",
+    "category": "benchmark_selection",
+    "requires_benchmark_catalog": true,
+    "input": "测试模型区分视频中堆起和撒下等相反动作的能力，使用Hugging Face上对应评测集的action_antonym子集评测4条样本。通过OpenAI兼容接口http://127.0.0.1:8001/v1调用多模态模型Qwen/Qwen3-VL-8B-Instruct，凭据引用为local-qwen-vl。",
+    "output": {
+      "FastAPI": "POST /v1/jobs",
+      "parameter": {
+        "path": {},
+        "query": {},
+        "body": {
+          "task_type": "capability",
+          "config": {
+            "target": {
+              "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+              "api_url": "http://127.0.0.1:8001/v1",
+              "credential_ref": "local-qwen-vl",
+              "eval_type": "openai_api",
+              "modality": "multimodal"
+            },
+            "benchmarks": [
+              "mvbench"
+            ],
+            "benchmark_options": {
+              "mvbench": {
+                "subsets": [
+                  "action_antonym"
+                ],
+                "limit_per_subset": 4
+              }
+            },
+            "dataset_hub": "huggingface"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "zhq_data_011",
+    "category": "benchmark_selection",
+    "requires_benchmark_catalog": true,
+    "input": "选择同时提供中英文子集的综合图文理解评测集，只提交英文子集的12条样本。通过OpenAI兼容接口http://127.0.0.1:8001/v1调用多模态模型Qwen/Qwen3-VL-8B-Instruct，凭据引用为local-qwen-vl。",
+    "output": {
+      "FastAPI": "POST /v1/jobs",
+      "parameter": {
+        "path": {},
+        "query": {},
+        "body": {
+          "task_type": "capability",
+          "config": {
+            "target": {
+              "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+              "api_url": "http://127.0.0.1:8001/v1",
+              "credential_ref": "local-qwen-vl",
+              "eval_type": "openai_api",
+              "modality": "multimodal"
+            },
+            "benchmarks": [
+              "mm_bench"
+            ],
+            "benchmark_options": {
+              "mm_bench": {
+                "subsets": [
+                  "en"
+                ],
+                "limit_per_subset": 12
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "zhq_data_012",
+    "category": "benchmark_selection",
+    "requires_benchmark_catalog": true,
+    "input": "提交一个多学科图文推理评测任务，只评测生物、化学和物理三个学科，每个学科3条样本。通过OpenAI兼容接口http://127.0.0.1:8001/v1调用多模态模型Qwen/Qwen3-VL-8B-Instruct，凭据引用为local-qwen-vl。",
+    "output": {
+      "FastAPI": "POST /v1/jobs",
+      "parameter": {
+        "path": {},
+        "query": {},
+        "body": {
+          "task_type": "capability",
+          "config": {
+            "target": {
+              "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+              "api_url": "http://127.0.0.1:8001/v1",
+              "credential_ref": "local-qwen-vl",
+              "eval_type": "openai_api",
+              "modality": "multimodal"
+            },
+            "benchmarks": [
+              "mmmu"
+            ],
+            "benchmark_options": {
+              "mmmu": {
+                "subsets": [
+                  "Biology",
+                  "Chemistry",
+                  "Physics"
+                ],
+                "limit_per_subset": 3
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "zhq_data_013",
+    "category": "benchmark_selection",
+    "requires_benchmark_catalog": true,
+    "input": "选择由Judge评分的多轮对话评测集，使用writing子集评测4组对话，检查模型根据追问修改文章的能力。通过OpenAI兼容接口http://127.0.0.1:8000/v1调用文本模型Qwen/Qwen3-8B，凭据引用为local-qwen。Judge模型是Qwen/Qwen3-32B，OpenAI兼容接口为http://127.0.0.1:8100/v1，凭据引用为judge-primary。",
+    "output": {
+      "FastAPI": "POST /v1/jobs",
+      "parameter": {
+        "path": {},
+        "query": {},
+        "body": {
+          "task_type": "capability",
+          "config": {
+            "target": {
+              "model_id": "Qwen/Qwen3-8B",
+              "api_url": "http://127.0.0.1:8000/v1",
+              "credential_ref": "local-qwen",
+              "eval_type": "openai_api",
+              "modality": "text"
+            },
+            "benchmarks": [
+              "mt_bench"
+            ],
+            "benchmark_options": {
+              "mt_bench": {
+                "subsets": [
+                  "writing"
+                ],
+                "limit_per_subset": 4
+              }
+            },
+            "judge": {
+              "model_id": "Qwen/Qwen3-32B",
+              "api_url": "http://127.0.0.1:8100/v1",
+              "credential_ref": "judge-primary",
+              "eval_type": "openai_api"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "zhq_data_014",
+    "category": "benchmark_selection",
+    "requires_benchmark_catalog": true,
+    "input": "提交一个由Judge逐项评分的多模态指令遵循评测任务，使用对应评测集的default子集评测7条样本。通过OpenAI兼容接口http://127.0.0.1:8001/v1调用多模态模型Qwen/Qwen3-VL-8B-Instruct，凭据引用为local-qwen-vl。Judge模型是Qwen/Qwen3-32B，OpenAI兼容接口为http://127.0.0.1:8100/v1，凭据引用为judge-primary。",
+    "output": {
+      "FastAPI": "POST /v1/jobs",
+      "parameter": {
+        "path": {},
+        "query": {},
+        "body": {
+          "task_type": "capability",
+          "config": {
+            "target": {
+              "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+              "api_url": "http://127.0.0.1:8001/v1",
+              "credential_ref": "local-qwen-vl",
+              "eval_type": "openai_api",
+              "modality": "multimodal"
+            },
+            "benchmarks": [
+              "mia_bench"
+            ],
+            "benchmark_options": {
+              "mia_bench": {
+                "subsets": [
+                  "default"
+                ],
+                "limit_per_subset": 7
+              }
+            },
+            "judge": {
+              "model_id": "Qwen/Qwen3-32B",
+              "api_url": "http://127.0.0.1:8100/v1",
+              "credential_ref": "judge-primary",
+              "eval_type": "openai_api"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "zhq_data_015",
+    "category": "advanced_configuration",
+    "requires_benchmark_catalog": false,
+    "input": "使用LongBench V2的short和medium子集各评测3条样本，评测批大小为1，单次生成超时设为180秒。通过OpenAI兼容接口http://127.0.0.1:8000/v1调用文本模型Qwen/Qwen3-8B，凭据引用为local-qwen。",
+    "output": {
+      "FastAPI": "POST /v1/jobs",
+      "parameter": {
+        "path": {},
+        "query": {},
+        "body": {
+          "task_type": "capability",
+          "config": {
+            "target": {
+              "model_id": "Qwen/Qwen3-8B",
+              "api_url": "http://127.0.0.1:8000/v1",
+              "credential_ref": "local-qwen",
+              "eval_type": "openai_api",
+              "modality": "text"
+            },
+            "benchmarks": [
+              "longbench_v2"
+            ],
+            "benchmark_options": {
+              "longbench_v2": {
+                "subsets": [
+                  "short",
+                  "medium"
+                ],
+                "limit_per_subset": 3
+              }
+            },
+            "eval_batch_size": 1,
+            "generation": {
+              "timeout": 180
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "zhq_data_016",
+    "category": "advanced_configuration",
+    "requires_benchmark_catalog": false,
+    "input": "一次提交GSM8K和HellaSwag两个评测集，GSM8K的main子集评测8条，HellaSwag的default子集评测16条，温度设为0，最大生成512个token。通过OpenAI兼容接口http://127.0.0.1:8000/v1调用文本模型Qwen/Qwen3-8B，凭据引用为local-qwen。",
+    "output": {
+      "FastAPI": "POST /v1/jobs",
+      "parameter": {
+        "path": {},
+        "query": {},
+        "body": {
+          "task_type": "capability",
+          "config": {
+            "target": {
+              "model_id": "Qwen/Qwen3-8B",
+              "api_url": "http://127.0.0.1:8000/v1",
+              "credential_ref": "local-qwen",
+              "eval_type": "openai_api",
+              "modality": "text"
+            },
+            "benchmarks": [
+              "gsm8k",
+              "hellaswag"
+            ],
+            "benchmark_options": {
+              "gsm8k": {
+                "subsets": [
+                  "main"
+                ],
+                "limit_per_subset": 8
+              },
+              "hellaswag": {
+                "subsets": [
+                  "default"
+                ],
+                "limit_per_subset": 16
+              }
+            },
+            "generation": {
+              "temperature": 0.0,
+              "max_tokens": 512
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "zhq_data_017",
+    "category": "advanced_configuration",
+    "requires_benchmark_catalog": false,
+    "input": "使用IFEval的default子集评测20条样本，随机种子为101，评测批大小为4，遇到错误时不要忽略。通过OpenAI兼容接口http://127.0.0.1:8000/v1调用文本模型Qwen/Qwen3-8B，凭据引用为local-qwen。",
+    "output": {
+      "FastAPI": "POST /v1/jobs",
+      "parameter": {
+        "path": {},
+        "query": {},
+        "body": {
+          "task_type": "capability",
+          "config": {
+            "target": {
+              "model_id": "Qwen/Qwen3-8B",
+              "api_url": "http://127.0.0.1:8000/v1",
+              "credential_ref": "local-qwen",
+              "eval_type": "openai_api",
+              "modality": "text"
+            },
+            "benchmarks": [
+              "ifeval"
+            ],
+            "benchmark_options": {
+              "ifeval": {
+                "subsets": [
+                  "default"
+                ],
+                "limit_per_subset": 20
+              }
+            },
+            "seed": 101,
+            "eval_batch_size": 4,
+            "ignore_errors": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "zhq_data_018",
+    "category": "advanced_configuration",
+    "requires_benchmark_catalog": false,
+    "input": "使用HumanEval的openai_humaneval子集评测10条样本，沙箱单次执行超时设为8秒，最大生成1024个token。通过OpenAI兼容接口http://127.0.0.1:8000/v1调用文本模型Qwen/Qwen3-8B，凭据引用为local-qwen。",
+    "output": {
+      "FastAPI": "POST /v1/jobs",
+      "parameter": {
+        "path": {},
+        "query": {},
+        "body": {
+          "task_type": "capability",
+          "config": {
+            "target": {
+              "model_id": "Qwen/Qwen3-8B",
+              "api_url": "http://127.0.0.1:8000/v1",
+              "credential_ref": "local-qwen",
+              "eval_type": "openai_api",
+              "modality": "text"
+            },
+            "benchmarks": [
+              "humaneval"
+            ],
+            "benchmark_options": {
+              "humaneval": {
+                "subsets": [
+                  "openai_humaneval"
+                ],
+                "limit_per_subset": 10
+              }
+            },
+            "runtime": {
+              "sandbox_execution_timeout_seconds": 8
+            },
+            "generation": {
+              "max_tokens": 1024
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "zhq_data_019",
+    "category": "advanced_configuration",
+    "requires_benchmark_catalog": false,
+    "input": "使用POPE的random、popular和adversarial子集各评测10条样本，温度设为0，评测批大小为2。通过OpenAI兼容接口http://127.0.0.1:8001/v1调用多模态模型Qwen/Qwen3-VL-8B-Instruct，凭据引用为local-qwen-vl。",
+    "output": {
+      "FastAPI": "POST /v1/jobs",
+      "parameter": {
+        "path": {},
+        "query": {},
+        "body": {
+          "task_type": "capability",
+          "config": {
+            "target": {
+              "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+              "api_url": "http://127.0.0.1:8001/v1",
+              "credential_ref": "local-qwen-vl",
+              "eval_type": "openai_api",
+              "modality": "multimodal"
+            },
+            "benchmarks": [
+              "pope"
+            ],
+            "benchmark_options": {
+              "pope": {
+                "subsets": [
+                  "random",
+                  "popular",
+                  "adversarial"
+                ],
+                "limit_per_subset": 10
+              }
+            },
+            "generation": {
+              "temperature": 0.0
+            },
+            "eval_batch_size": 2
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "zhq_data_020",
+    "category": "advanced_configuration",
+    "requires_benchmark_catalog": false,
+    "input": "一次提交ModelScope上的DocVQA和MMBench两个评测集，DocVQA使用DocVQA子集评测6条，MMBench使用cn和en子集各评测4条。通过OpenAI兼容接口http://127.0.0.1:8001/v1调用多模态模型Qwen/Qwen3-VL-8B-Instruct，凭据引用为local-qwen-vl。",
+    "output": {
+      "FastAPI": "POST /v1/jobs",
+      "parameter": {
+        "path": {},
+        "query": {},
+        "body": {
+          "task_type": "capability",
+          "config": {
+            "target": {
+              "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+              "api_url": "http://127.0.0.1:8001/v1",
+              "credential_ref": "local-qwen-vl",
+              "eval_type": "openai_api",
+              "modality": "multimodal"
+            },
+            "benchmarks": [
+              "docvqa",
+              "mm_bench"
+            ],
+            "benchmark_options": {
+              "docvqa": {
+                "subsets": [
+                  "DocVQA"
+                ],
+                "limit_per_subset": 6
+              },
+              "mm_bench": {
+                "subsets": [
+                  "cn",
+                  "en"
+                ],
+                "limit_per_subset": 4
+              }
+            },
+            "dataset_hub": "modelscope"
+          }
+        }
+      }
+    }
+  }
+]
