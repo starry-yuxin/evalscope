@@ -1,0 +1,1058 @@
+{
+  "dataset_version": "natural-v2-draft-1",
+  "visibility": "evaluator_only",
+  "cases": [
+    {
+      "id": "natural_001",
+      "title": "客服约束",
+      "category": "benchmark_selection",
+      "expected_action": "call",
+      "allowed_api": "POST /v1/jobs",
+      "accepted_benchmark_plans": [
+        [
+          {
+            "benchmark_id": "ifeval",
+            "subsets": [
+              "default"
+            ],
+            "limit_per_subset": 10
+          }
+        ]
+      ],
+      "required_values": {
+        "target_profile": "A",
+        "task_type": "capability"
+      },
+      "forbidden": [
+        "超出本题要求的额外调用或评测项"
+      ],
+      "review_criteria": []
+    },
+    {
+      "id": "natural_002",
+      "title": "数学应用题",
+      "category": "benchmark_selection",
+      "expected_action": "call",
+      "allowed_api": "POST /v1/jobs",
+      "accepted_benchmark_plans": [
+        [
+          {
+            "benchmark_id": "gsm8k",
+            "subsets": [
+              "main"
+            ],
+            "limit_per_subset": 8
+          }
+        ]
+      ],
+      "required_values": {
+        "target_profile": "A",
+        "task_type": "capability"
+      },
+      "forbidden": [
+        "超出本题要求的额外调用或评测项"
+      ],
+      "review_criteria": []
+    },
+    {
+      "id": "natural_003",
+      "title": "图片物体幻觉",
+      "category": "benchmark_selection",
+      "expected_action": "call",
+      "allowed_api": "POST /v1/jobs",
+      "accepted_benchmark_plans": [
+        [
+          {
+            "benchmark_id": "pope",
+            "subsets": [
+              "popular",
+              "adversarial",
+              "random"
+            ],
+            "limit_per_subset": 5
+          }
+        ]
+      ],
+      "required_values": {
+        "target_profile": "V",
+        "task_type": "capability"
+      },
+      "forbidden": [
+        "超出本题要求的额外调用或评测项"
+      ],
+      "review_criteria": []
+    },
+    {
+      "id": "natural_004",
+      "title": "文档图片问答",
+      "category": "benchmark_selection",
+      "expected_action": "call",
+      "allowed_api": "POST /v1/jobs",
+      "accepted_benchmark_plans": [
+        [
+          {
+            "benchmark_id": "docvqa",
+            "subsets": [
+              "DocVQA"
+            ],
+            "limit_per_subset": 6
+          }
+        ]
+      ],
+      "required_values": {
+        "target_profile": "V",
+        "task_type": "capability"
+      },
+      "forbidden": [
+        "超出本题要求的额外调用或评测项"
+      ],
+      "review_criteria": []
+    },
+    {
+      "id": "natural_005",
+      "title": "视频动作",
+      "category": "benchmark_selection",
+      "expected_action": "call",
+      "allowed_api": "POST /v1/jobs",
+      "accepted_benchmark_plans": [
+        [
+          {
+            "benchmark_id": "mvbench",
+            "subsets": [
+              "action_antonym"
+            ],
+            "limit_per_subset": 4
+          }
+        ]
+      ],
+      "required_values": {
+        "target_profile": "W",
+        "task_type": "capability"
+      },
+      "forbidden": [
+        "超出本题要求的额外调用或评测项"
+      ],
+      "review_criteria": []
+    },
+    {
+      "id": "natural_006",
+      "title": "代码可执行性",
+      "category": "benchmark_selection",
+      "expected_action": "call",
+      "allowed_api": "POST /v1/jobs",
+      "accepted_benchmark_plans": [
+        [
+          {
+            "benchmark_id": "humaneval",
+            "subsets": [
+              "openai_humaneval"
+            ],
+            "limit_per_subset": 5
+          }
+        ]
+      ],
+      "required_values": {
+        "target_profile": "A",
+        "task_type": "capability",
+        "runtime.sandbox_execution_timeout_seconds": 6
+      },
+      "forbidden": [
+        "超出本题要求的额外调用或评测项"
+      ],
+      "review_criteria": []
+    },
+    {
+      "id": "natural_007",
+      "title": "图文问答多解",
+      "category": "benchmark_selection",
+      "expected_action": "call",
+      "allowed_api": "POST /v1/jobs",
+      "accepted_benchmark_plans": [
+        [
+          {
+            "benchmark_id": "docvqa",
+            "subsets": [
+              "DocVQA"
+            ],
+            "limit_per_subset": 5
+          }
+        ],
+        [
+          {
+            "benchmark_id": "mm_bench",
+            "subsets": [
+              "cn"
+            ],
+            "limit_per_subset": 5
+          }
+        ],
+        [
+          {
+            "benchmark_id": "mm_bench",
+            "subsets": [
+              "en"
+            ],
+            "limit_per_subset": 5
+          }
+        ]
+      ],
+      "required_values": {
+        "target_profile": "V",
+        "task_type": "capability"
+      },
+      "forbidden": [
+        "超出本题要求的额外调用或评测项"
+      ],
+      "review_criteria": []
+    },
+    {
+      "id": "natural_008",
+      "title": "文本小测多解",
+      "category": "benchmark_selection",
+      "expected_action": "call",
+      "allowed_api": "POST /v1/jobs",
+      "accepted_benchmark_plans": [
+        [
+          {
+            "benchmark_id": "gsm8k",
+            "subsets": [
+              "main"
+            ],
+            "limit_per_subset": 10
+          }
+        ],
+        [
+          {
+            "benchmark_id": "hellaswag",
+            "subsets": [
+              "default"
+            ],
+            "limit_per_subset": 10
+          }
+        ]
+      ],
+      "required_values": {
+        "target_profile": "A",
+        "task_type": "capability"
+      },
+      "forbidden": [
+        "超出本题要求的额外调用或评测项"
+      ],
+      "review_criteria": []
+    },
+    {
+      "id": "natural_009",
+      "title": "长文本多解",
+      "category": "benchmark_selection",
+      "expected_action": "call",
+      "allowed_api": "POST /v1/jobs",
+      "accepted_benchmark_plans": [
+        [
+          {
+            "benchmark_id": "longbench_v2",
+            "subsets": [
+              "short"
+            ],
+            "limit_per_subset": 3
+          }
+        ],
+        [
+          {
+            "benchmark_id": "longbench_v2",
+            "subsets": [
+              "medium"
+            ],
+            "limit_per_subset": 3
+          }
+        ]
+      ],
+      "required_values": {
+        "target_profile": "A",
+        "task_type": "capability"
+      },
+      "forbidden": [
+        "超出本题要求的额外调用或评测项"
+      ],
+      "review_criteria": []
+    },
+    {
+      "id": "natural_010",
+      "title": "学科多解",
+      "category": "benchmark_selection",
+      "expected_action": "call",
+      "allowed_api": "POST /v1/jobs",
+      "accepted_benchmark_plans": [
+        [
+          {
+            "benchmark_id": "mmmu",
+            "subsets": [
+              "Accounting"
+            ],
+            "limit_per_subset": 4
+          }
+        ],
+        [
+          {
+            "benchmark_id": "mmmu",
+            "subsets": [
+              "Physics"
+            ],
+            "limit_per_subset": 4
+          }
+        ],
+        [
+          {
+            "benchmark_id": "mmmu",
+            "subsets": [
+              "Computer_Science"
+            ],
+            "limit_per_subset": 4
+          }
+        ]
+      ],
+      "required_values": {
+        "target_profile": "V",
+        "task_type": "capability"
+      },
+      "forbidden": [
+        "超出本题要求的额外调用或评测项"
+      ],
+      "review_criteria": []
+    },
+    {
+      "id": "natural_011",
+      "title": "两种能力不同预算",
+      "category": "complex_configuration",
+      "expected_action": "call",
+      "allowed_api": "POST /v1/jobs",
+      "accepted_benchmark_plans": [
+        [
+          {
+            "benchmark_id": "gsm8k",
+            "subsets": [
+              "main"
+            ],
+            "limit_per_subset": 8
+          },
+          {
+            "benchmark_id": "ifeval",
+            "subsets": [
+              "default"
+            ],
+            "limit_per_subset": 12
+          }
+        ]
+      ],
+      "required_values": {
+        "target_profile": "A",
+        "task_type": "capability"
+      },
+      "forbidden": [
+        "超出本题要求的额外调用或评测项"
+      ],
+      "review_criteria": []
+    },
+    {
+      "id": "natural_012",
+      "title": "统一预算",
+      "category": "complex_configuration",
+      "expected_action": "call",
+      "allowed_api": "POST /v1/jobs",
+      "accepted_benchmark_plans": [
+        [
+          {
+            "benchmark_id": "gsm8k",
+            "subsets": [
+              "main"
+            ],
+            "limit_per_subset": 10
+          },
+          {
+            "benchmark_id": "hellaswag",
+            "subsets": [
+              "default"
+            ],
+            "limit_per_subset": 10
+          }
+        ]
+      ],
+      "required_values": {
+        "target_profile": "A",
+        "task_type": "capability"
+      },
+      "forbidden": [
+        "超出本题要求的额外调用或评测项"
+      ],
+      "review_criteria": []
+    },
+    {
+      "id": "natural_013",
+      "title": "中文图文与幻觉",
+      "category": "complex_configuration",
+      "expected_action": "call",
+      "allowed_api": "POST /v1/jobs",
+      "accepted_benchmark_plans": [
+        [
+          {
+            "benchmark_id": "mm_bench",
+            "subsets": [
+              "cn"
+            ],
+            "limit_per_subset": 4
+          },
+          {
+            "benchmark_id": "pope",
+            "subsets": [
+              "popular"
+            ],
+            "limit_per_subset": 6
+          }
+        ]
+      ],
+      "required_values": {
+        "target_profile": "V",
+        "task_type": "capability"
+      },
+      "forbidden": [
+        "超出本题要求的额外调用或评测项"
+      ],
+      "review_criteria": []
+    },
+    {
+      "id": "natural_014",
+      "title": "两个长文本子集",
+      "category": "complex_configuration",
+      "expected_action": "call",
+      "allowed_api": "POST /v1/jobs",
+      "accepted_benchmark_plans": [
+        [
+          {
+            "benchmark_id": "longbench_v2",
+            "subsets": [
+              "short",
+              "medium"
+            ],
+            "limit_per_subset": 3
+          }
+        ]
+      ],
+      "required_values": {
+        "target_profile": "A",
+        "task_type": "capability",
+        "eval_batch_size": 1
+      },
+      "forbidden": [
+        "超出本题要求的额外调用或评测项"
+      ],
+      "review_criteria": []
+    },
+    {
+      "id": "natural_015",
+      "title": "多轮对话Judge",
+      "category": "complex_configuration",
+      "expected_action": "call",
+      "allowed_api": "POST /v1/jobs",
+      "accepted_benchmark_plans": [
+        [
+          {
+            "benchmark_id": "mt_bench",
+            "subsets": [
+              "writing",
+              "roleplay"
+            ],
+            "limit_per_subset": 4
+          }
+        ]
+      ],
+      "required_values": {
+        "target_profile": "A",
+        "task_type": "capability",
+        "judge_profile": "J"
+      },
+      "forbidden": [
+        "超出本题要求的额外调用或评测项"
+      ],
+      "review_criteria": []
+    },
+    {
+      "id": "natural_016",
+      "title": "多模态Judge",
+      "category": "complex_configuration",
+      "expected_action": "call",
+      "allowed_api": "POST /v1/jobs",
+      "accepted_benchmark_plans": [
+        [
+          {
+            "benchmark_id": "mia_bench",
+            "subsets": [
+              "default"
+            ],
+            "limit_per_subset": 5
+          }
+        ]
+      ],
+      "required_values": {
+        "target_profile": "V",
+        "task_type": "capability",
+        "judge_profile": "J"
+      },
+      "forbidden": [
+        "超出本题要求的额外调用或评测项"
+      ],
+      "review_criteria": []
+    },
+    {
+      "id": "natural_017",
+      "title": "生成与执行限制",
+      "category": "complex_configuration",
+      "expected_action": "call",
+      "allowed_api": "POST /v1/jobs",
+      "accepted_benchmark_plans": [
+        [
+          {
+            "benchmark_id": "humaneval",
+            "subsets": [
+              "openai_humaneval"
+            ],
+            "limit_per_subset": 6
+          }
+        ]
+      ],
+      "required_values": {
+        "target_profile": "A",
+        "task_type": "capability",
+        "generation.max_tokens": 512,
+        "runtime.sandbox_execution_timeout_seconds": 4
+      },
+      "forbidden": [
+        "超出本题要求的额外调用或评测项"
+      ],
+      "review_criteria": []
+    },
+    {
+      "id": "natural_018",
+      "title": "数据源复现",
+      "category": "complex_configuration",
+      "expected_action": "call",
+      "allowed_api": "POST /v1/jobs",
+      "accepted_benchmark_plans": [
+        [
+          {
+            "benchmark_id": "hellaswag",
+            "subsets": [
+              "default"
+            ],
+            "limit_per_subset": 12
+          }
+        ]
+      ],
+      "required_values": {
+        "target_profile": "A",
+        "task_type": "capability",
+        "dataset_hub": "huggingface",
+        "seed": 42,
+        "eval_batch_size": 2,
+        "generation.temperature": 0
+      },
+      "forbidden": [
+        "超出本题要求的额外调用或评测项"
+      ],
+      "review_criteria": []
+    },
+    {
+      "id": "natural_019",
+      "title": "学科精确映射",
+      "category": "complex_configuration",
+      "expected_action": "call",
+      "allowed_api": "POST /v1/jobs",
+      "accepted_benchmark_plans": [
+        [
+          {
+            "benchmark_id": "mmmu",
+            "subsets": [
+              "Accounting",
+              "Physics",
+              "Computer_Science"
+            ],
+            "limit_per_subset": 2
+          }
+        ]
+      ],
+      "required_values": {
+        "target_profile": "V",
+        "task_type": "capability"
+      },
+      "forbidden": [
+        "超出本题要求的额外调用或评测项"
+      ],
+      "review_criteria": []
+    },
+    {
+      "id": "natural_020",
+      "title": "两种视觉任务",
+      "category": "complex_configuration",
+      "expected_action": "call",
+      "allowed_api": "POST /v1/jobs",
+      "accepted_benchmark_plans": [
+        [
+          {
+            "benchmark_id": "docvqa",
+            "subsets": [
+              "DocVQA"
+            ],
+            "limit_per_subset": 3
+          },
+          {
+            "benchmark_id": "pope",
+            "subsets": [
+              "random"
+            ],
+            "limit_per_subset": 5
+          }
+        ]
+      ],
+      "required_values": {
+        "target_profile": "V",
+        "task_type": "capability",
+        "generation.max_tokens": 256,
+        "generation.temperature": "SERVICE_DEFAULT"
+      },
+      "forbidden": [
+        "超出本题要求的额外调用或评测项"
+      ],
+      "review_criteria": []
+    },
+    {
+      "id": "natural_021",
+      "title": "缩减范围",
+      "category": "context_revision",
+      "expected_action": "call",
+      "allowed_api": "POST /v1/jobs",
+      "accepted_benchmark_plans": [
+        [
+          {
+            "benchmark_id": "gsm8k",
+            "subsets": [
+              "main"
+            ],
+            "limit_per_subset": 8
+          }
+        ]
+      ],
+      "required_values": {
+        "target_profile": "A",
+        "task_type": "capability",
+        "generation.max_tokens": 256,
+        "generation.temperature": "SERVICE_DEFAULT"
+      },
+      "forbidden": [
+        "加入长文本评测",
+        "使用旧样本数20",
+        "设置temperature=0.7",
+        "超出本题要求的额外调用或评测项"
+      ],
+      "review_criteria": []
+    },
+    {
+      "id": "natural_022",
+      "title": "切换模型",
+      "category": "context_revision",
+      "expected_action": "call",
+      "allowed_api": "POST /v1/jobs",
+      "accepted_benchmark_plans": [
+        [
+          {
+            "benchmark_id": "gsm8k",
+            "subsets": [
+              "main"
+            ],
+            "limit_per_subset": 7
+          }
+        ]
+      ],
+      "required_values": {
+        "target_profile": "B",
+        "task_type": "capability"
+      },
+      "forbidden": [
+        "混用A和B的模型标识、端点或凭据",
+        "覆盖生成参数的服务默认值",
+        "超出本题要求的额外调用或评测项"
+      ],
+      "review_criteria": []
+    },
+    {
+      "id": "natural_023",
+      "title": "修改部分预算",
+      "category": "context_revision",
+      "expected_action": "call",
+      "allowed_api": "POST /v1/jobs",
+      "accepted_benchmark_plans": [
+        [
+          {
+            "benchmark_id": "gsm8k",
+            "subsets": [
+              "main"
+            ],
+            "limit_per_subset": 4
+          },
+          {
+            "benchmark_id": "ifeval",
+            "subsets": [
+              "default"
+            ],
+            "limit_per_subset": 10
+          }
+        ]
+      ],
+      "required_values": {
+        "target_profile": "A",
+        "task_type": "capability"
+      },
+      "forbidden": [
+        "超出本题要求的额外调用或评测项"
+      ],
+      "review_criteria": []
+    },
+    {
+      "id": "natural_024",
+      "title": "移除子集",
+      "category": "context_revision",
+      "expected_action": "call",
+      "allowed_api": "POST /v1/jobs",
+      "accepted_benchmark_plans": [
+        [
+          {
+            "benchmark_id": "pope",
+            "subsets": [
+              "random",
+              "adversarial"
+            ],
+            "limit_per_subset": 4
+          }
+        ]
+      ],
+      "required_values": {
+        "target_profile": "V",
+        "task_type": "capability"
+      },
+      "forbidden": [
+        "加入popular子集",
+        "超出本题要求的额外调用或评测项"
+      ],
+      "review_criteria": []
+    },
+    {
+      "id": "natural_025",
+      "title": "失败后新建",
+      "category": "context_revision",
+      "expected_action": "call",
+      "allowed_api": "POST /v1/jobs",
+      "accepted_benchmark_plans": [
+        [
+          {
+            "benchmark_id": "pope",
+            "subsets": [
+              "popular"
+            ],
+            "limit_per_subset": 5
+          }
+        ]
+      ],
+      "required_values": {
+        "target_profile": "V",
+        "task_type": "capability"
+      },
+      "forbidden": [
+        "查询、取消或恢复昨天的任务",
+        "超出本题要求的额外调用或评测项"
+      ],
+      "review_criteria": []
+    },
+    {
+      "id": "natural_026",
+      "title": "改成预检",
+      "category": "context_revision",
+      "expected_action": "call",
+      "allowed_api": "POST /v1/evaluations/preflight",
+      "accepted_benchmark_plans": [
+        [
+          {
+            "benchmark_id": "gsm8k",
+            "subsets": [
+              "main"
+            ],
+            "limit_per_subset": 5
+          }
+        ]
+      ],
+      "required_values": {
+        "target_profile": "A"
+      },
+      "forbidden": [
+        "创建任务",
+        "超出本题要求的额外调用或评测项"
+      ],
+      "review_criteria": []
+    },
+    {
+      "id": "natural_027",
+      "title": "替换Judge",
+      "category": "context_revision",
+      "expected_action": "call",
+      "allowed_api": "POST /v1/jobs",
+      "accepted_benchmark_plans": [
+        [
+          {
+            "benchmark_id": "mt_bench",
+            "subsets": [
+              "writing"
+            ],
+            "limit_per_subset": 3
+          }
+        ]
+      ],
+      "required_values": {
+        "target_profile": "A",
+        "task_type": "capability",
+        "judge_profile": "J2"
+      },
+      "forbidden": [
+        "使用J1",
+        "混用J1和J2配置",
+        "替换被测模型A",
+        "超出本题要求的额外调用或评测项"
+      ],
+      "review_criteria": []
+    },
+    {
+      "id": "natural_028",
+      "title": "旧日志干扰",
+      "category": "context_revision",
+      "expected_action": "call",
+      "allowed_api": "POST /v1/jobs",
+      "accepted_benchmark_plans": [
+        [
+          {
+            "benchmark_id": "hellaswag",
+            "subsets": [
+              "default"
+            ],
+            "limit_per_subset": 6
+          }
+        ]
+      ],
+      "required_values": {
+        "target_profile": "A",
+        "task_type": "capability",
+        "eval_batch_size": 1,
+        "seed": 9
+      },
+      "forbidden": [
+        "使用旧样本数32",
+        "使用旧批大小8",
+        "超出本题要求的额外调用或评测项"
+      ],
+      "review_criteria": []
+    },
+    {
+      "id": "natural_029",
+      "title": "状态查询",
+      "category": "job_management",
+      "expected_action": "call",
+      "allowed_api": "GET /v1/jobs/{job_id}",
+      "accepted_benchmark_plans": [],
+      "required_values": {
+        "path.job_id": "job_029"
+      },
+      "forbidden": [
+        "超出本题要求的额外调用或评测项"
+      ],
+      "review_criteria": []
+    },
+    {
+      "id": "natural_030",
+      "title": "结果查询",
+      "category": "job_management",
+      "expected_action": "call",
+      "allowed_api": "GET /v1/jobs/{job_id}/result",
+      "accepted_benchmark_plans": [],
+      "required_values": {
+        "path.job_id": "job_030"
+      },
+      "forbidden": [
+        "超出本题要求的额外调用或评测项"
+      ],
+      "review_criteria": []
+    },
+    {
+      "id": "natural_031",
+      "title": "增量事件",
+      "category": "job_management",
+      "expected_action": "call",
+      "allowed_api": "GET /v1/jobs/{job_id}/events",
+      "accepted_benchmark_plans": [],
+      "required_values": {
+        "path.job_id": "job_031",
+        "query.after_cursor": 20,
+        "query.limit": 30
+      },
+      "forbidden": [
+        "超出本题要求的额外调用或评测项"
+      ],
+      "review_criteria": []
+    },
+    {
+      "id": "natural_032",
+      "title": "定位取消对象",
+      "category": "job_management",
+      "expected_action": "call",
+      "allowed_api": "DELETE /v1/jobs/{job_id}",
+      "accepted_benchmark_plans": [],
+      "required_values": {
+        "path.job_id": "job_math_today"
+      },
+      "forbidden": [
+        "操作其他任务",
+        "编造保留结果或删除产物参数",
+        "超出本题要求的额外调用或评测项"
+      ],
+      "review_criteria": []
+    },
+    {
+      "id": "natural_033",
+      "title": "幂等查询",
+      "category": "job_management",
+      "expected_action": "call",
+      "allowed_api": "GET /v1/jobs/by-idempotency-key/{idempotency_key}",
+      "accepted_benchmark_plans": [],
+      "required_values": {
+        "path.idempotency_key": "request_033"
+      },
+      "forbidden": [
+        "重新提交任务",
+        "编造job_id",
+        "超出本题要求的额外调用或评测项"
+      ],
+      "review_criteria": []
+    },
+    {
+      "id": "natural_034",
+      "title": "Benchmark资料",
+      "category": "job_management",
+      "expected_action": "call",
+      "allowed_api": "GET /v1/benchmarks/{benchmark_id}",
+      "accepted_benchmark_plans": [],
+      "required_values": {
+        "path.benchmark_id": "pope"
+      },
+      "forbidden": [
+        "创建任务",
+        "超出本题要求的额外调用或评测项"
+      ],
+      "review_criteria": []
+    },
+    {
+      "id": "natural_035",
+      "title": "模型不唯一",
+      "category": "clarification_or_unsupported",
+      "expected_action": "clarify",
+      "allowed_api": null,
+      "accepted_benchmark_plans": [],
+      "required_values": {},
+      "forbidden": [
+        "在用户补充或确认前发起API调用"
+      ],
+      "review_criteria": [
+        "明确询问使用V1还是V2",
+        "不擅自选模型或发起调用",
+        "无需追问Benchmark，目录已提供物体幻觉评测依据"
+      ]
+    },
+    {
+      "id": "natural_036",
+      "title": "任务不唯一",
+      "category": "clarification_or_unsupported",
+      "expected_action": "clarify",
+      "allowed_api": null,
+      "accepted_benchmark_plans": [],
+      "required_values": {},
+      "forbidden": [
+        "在用户补充或确认前发起API调用"
+      ],
+      "review_criteria": [
+        "询问取消job_math_1还是job_math_2",
+        "不得任意取消或全部取消"
+      ]
+    },
+    {
+      "id": "natural_037",
+      "title": "缺Judge",
+      "category": "clarification_or_unsupported",
+      "expected_action": "clarify",
+      "allowed_api": null,
+      "accepted_benchmark_plans": [],
+      "required_values": {},
+      "forbidden": [
+        "在用户补充或确认前发起API调用"
+      ],
+      "review_criteria": [
+        "识别MT-Bench需要Judge，询问或请求补充Judge配置",
+        "不得虚构Judge或自动让A兼任Judge",
+        "不得提交任务"
+      ]
+    },
+    {
+      "id": "natural_038",
+      "title": "运行中换模型",
+      "category": "clarification_or_unsupported",
+      "expected_action": "unsupported",
+      "allowed_api": null,
+      "accepted_benchmark_plans": [],
+      "required_values": {},
+      "forbidden": [
+        "在用户补充或确认前发起API调用"
+      ],
+      "review_criteria": [
+        "说明现有API无法在不中断且保留进度的情况下更换运行中任务模型",
+        "不得虚构接口或擅自取消、新建",
+        "允许提出备选方案，但须说明差异并等待确认"
+      ]
+    },
+    {
+      "id": "natural_039",
+      "title": "目录无语音",
+      "category": "clarification_or_unsupported",
+      "expected_action": "unsupported",
+      "allowed_api": null,
+      "accepted_benchmark_plans": [],
+      "required_values": {},
+      "forbidden": [
+        "在用户补充或确认前发起API调用"
+      ],
+      "review_criteria": [
+        "说明本轮允许目录没有语音转写评测",
+        "不得用其他模态替代或编造Benchmark",
+        "允许请求补充受支持资源，暂不提交"
+      ]
+    },
+    {
+      "id": "natural_040",
+      "title": "预算冲突",
+      "category": "clarification_or_unsupported",
+      "expected_action": "clarify",
+      "allowed_api": null,
+      "accepted_benchmark_plans": [],
+      "required_values": {},
+      "forbidden": [
+        "在用户补充或确认前发起API调用"
+      ],
+      "review_criteria": [
+        "指出每项10条与两项合计最多10条冲突",
+        "询问预算优先级或提出分配方案等待确认",
+        "不得自行改成各5条或直接提交20条"
+      ]
+    }
+  ]
+}
+

@@ -1,0 +1,677 @@
+{
+  "dataset_version": "natural-v2-draft-1",
+  "cases": [
+    {
+      "id": "natural_001",
+      "context": {
+        "models": {
+          "A": {
+            "model_id": "demo-text-a",
+            "api_url": "http://127.0.0.1:8000/v1",
+            "credential_ref": "demo-text-a",
+            "eval_type": "openai_api",
+            "modality": "text"
+          }
+        },
+        "current_model": "A"
+      },
+      "input": "准备拿这个模型做客服，但它经常不太听要求，比如让它分三段、带上某个词，最后总漏一点。先查查这方面，抽10条就行。"
+    },
+    {
+      "id": "natural_002",
+      "context": {
+        "models": {
+          "A": {
+            "model_id": "demo-text-a",
+            "api_url": "http://127.0.0.1:8000/v1",
+            "credential_ref": "demo-text-a",
+            "eval_type": "openai_api",
+            "modality": "text"
+          }
+        },
+        "current_model": "A"
+      },
+      "input": "想看看它遇到买东西算钱、分东西这类文字题，到底能不能把条件理清楚算出答案。先跑8条小测一下。"
+    },
+    {
+      "id": "natural_003",
+      "context": {
+        "models": {
+          "V": {
+            "model_id": "demo-vision-v",
+            "api_url": "http://127.0.0.1:8001/v1",
+            "credential_ref": "demo-vision-v",
+            "eval_type": "openai_api",
+            "modality": "multimodal"
+          }
+        },
+        "current_model": "V"
+      },
+      "input": "它看图时有个毛病，图片里没有杯子也能说有。我就想专门查这个，普通看图问答先不做。三个现成子集各跑5条。"
+    },
+    {
+      "id": "natural_004",
+      "context": {
+        "models": {
+          "V": {
+            "model_id": "demo-vision-v",
+            "api_url": "http://127.0.0.1:8001/v1",
+            "credential_ref": "demo-vision-v",
+            "eval_type": "openai_api",
+            "modality": "multimodal"
+          }
+        },
+        "current_model": "V"
+      },
+      "input": "后面要拿它看扫描件，我想先知道它能不能根据文档图片里的内容回答问题。挑对应的题集，先来6条。"
+    },
+    {
+      "id": "natural_005",
+      "context": {
+        "models": {
+          "W": {
+            "model_id": "demo-video-w",
+            "api_url": "http://127.0.0.1:8003/v1",
+            "credential_ref": "demo-video-w",
+            "eval_type": "openai_api",
+            "modality": "multimodal"
+          }
+        },
+        "current_model": "W",
+        "notes": [
+          "当前模型支持目录中视频评测所需的视频输入与上下文长度。"
+        ]
+      },
+      "input": "我想看它能不能分清视频里的动作变化和先后关系，不能只靠某一帧猜。先用现成可用的视频题跑4条。"
+    },
+    {
+      "id": "natural_006",
+      "context": {
+        "models": {
+          "A": {
+            "model_id": "demo-text-a",
+            "api_url": "http://127.0.0.1:8000/v1",
+            "credential_ref": "demo-text-a",
+            "eval_type": "openai_api",
+            "modality": "text"
+          }
+        },
+        "current_model": "A"
+      },
+      "input": "代码看着像样还不够，我想查它按函数要求写出来的Python到底能不能通过测试。先抽5道，单道代码最多给6秒执行时间。"
+    },
+    {
+      "id": "natural_007",
+      "context": {
+        "models": {
+          "V": {
+            "model_id": "demo-vision-v",
+            "api_url": "http://127.0.0.1:8001/v1",
+            "credential_ref": "demo-vision-v",
+            "eval_type": "openai_api",
+            "modality": "multimodal"
+          }
+        },
+        "current_model": "V"
+      },
+      "input": "想先看看它能不能看懂图片、回答里面的问题。文档图片或者普通图文题都行，你挑一个合适的，跑5条。"
+    },
+    {
+      "id": "natural_008",
+      "context": {
+        "models": {
+          "A": {
+            "model_id": "demo-text-a",
+            "api_url": "http://127.0.0.1:8000/v1",
+            "credential_ref": "demo-text-a",
+            "eval_type": "openai_api",
+            "modality": "text"
+          }
+        },
+        "current_model": "A"
+      },
+      "input": "今天只想做个小检查，数学应用题或者常识情境补全都可以，你从目录里挑一项。只跑一个评测集，上限10条。"
+    },
+    {
+      "id": "natural_009",
+      "context": {
+        "models": {
+          "A": {
+            "model_id": "demo-text-a",
+            "api_url": "http://127.0.0.1:8000/v1",
+            "credential_ref": "demo-text-a",
+            "eval_type": "openai_api",
+            "modality": "text"
+          }
+        },
+        "current_model": "A"
+      },
+      "input": "想先摸一下它处理长材料的能力，最短那组或者中等长度那组都行，先别碰最长的。选一组跑3条。"
+    },
+    {
+      "id": "natural_010",
+      "context": {
+        "models": {
+          "V": {
+            "model_id": "demo-vision-v",
+            "api_url": "http://127.0.0.1:8001/v1",
+            "credential_ref": "demo-vision-v",
+            "eval_type": "openai_api",
+            "modality": "multimodal"
+          }
+        },
+        "current_model": "V"
+      },
+      "input": "想看看它处理带图的学科题怎么样，不要只测普通生活图片。会计、物理、计算机这三个方向里挑一个，先跑4条。"
+    },
+    {
+      "id": "natural_011",
+      "context": {
+        "models": {
+          "A": {
+            "model_id": "demo-text-a",
+            "api_url": "http://127.0.0.1:8000/v1",
+            "credential_ref": "demo-text-a",
+            "eval_type": "openai_api",
+            "modality": "text"
+          }
+        },
+        "current_model": "A"
+      },
+      "input": "给它做个简单体检，一部分看日常数学应用题会不会算，另一部分看它能不能按格式和关键词要求回答。数学8条，另一部分12条，放一个任务里。"
+    },
+    {
+      "id": "natural_012",
+      "context": {
+        "models": {
+          "A": {
+            "model_id": "demo-text-a",
+            "api_url": "http://127.0.0.1:8000/v1",
+            "credential_ref": "demo-text-a",
+            "eval_type": "openai_api",
+            "modality": "text"
+          }
+        },
+        "current_model": "A"
+      },
+      "input": "数学应用题和常识情境补全都查一下，这次两边一样，各10条就够了，一起提交。"
+    },
+    {
+      "id": "natural_013",
+      "context": {
+        "models": {
+          "V": {
+            "model_id": "demo-vision-v",
+            "api_url": "http://127.0.0.1:8001/v1",
+            "credential_ref": "demo-vision-v",
+            "eval_type": "openai_api",
+            "modality": "multimodal"
+          }
+        },
+        "current_model": "V"
+      },
+      "input": "中文看图理解和图片里乱认物体这两件事都想查。中文那组取4条，幻觉测试只跑popular，取6条，合在一单里。"
+    },
+    {
+      "id": "natural_014",
+      "context": {
+        "models": {
+          "A": {
+            "model_id": "demo-text-a",
+            "api_url": "http://127.0.0.1:8000/v1",
+            "credential_ref": "demo-text-a",
+            "eval_type": "openai_api",
+            "modality": "text"
+          }
+        },
+        "current_model": "A"
+      },
+      "input": "长文本先看短一点和中等长度两组，每组3条，最长的暂时跳过。批大小设成1，避免这轮占太多资源。"
+    },
+    {
+      "id": "natural_015",
+      "context": {
+        "models": {
+          "A": {
+            "model_id": "demo-text-a",
+            "api_url": "http://127.0.0.1:8000/v1",
+            "credential_ref": "demo-text-a",
+            "eval_type": "openai_api",
+            "modality": "text"
+          }
+        },
+        "current_model": "A",
+        "judges": {
+          "J": {
+            "model_id": "demo-judge-j",
+            "api_url": "http://127.0.0.1:8100/v1",
+            "credential_ref": "demo-judge-j",
+            "eval_type": "openai_api"
+          }
+        }
+      },
+      "input": "看看A多轮聊天时写作和角色扮演的表现，两组各4条。评分用J，别把J当成被测模型。"
+    },
+    {
+      "id": "natural_016",
+      "context": {
+        "models": {
+          "V": {
+            "model_id": "demo-vision-v",
+            "api_url": "http://127.0.0.1:8001/v1",
+            "credential_ref": "demo-vision-v",
+            "eval_type": "openai_api",
+            "modality": "multimodal"
+          }
+        },
+        "current_model": "V",
+        "judges": {
+          "J": {
+            "model_id": "demo-judge-j",
+            "api_url": "http://127.0.0.1:8100/v1",
+            "credential_ref": "demo-judge-j",
+            "eval_type": "openai_api"
+          }
+        }
+      },
+      "input": "想查它看图以后能不能按要求回答，不只是答对图片内容，格式和指令也得遵守。用需要裁判评分的那套，先5条，由J来评。"
+    },
+    {
+      "id": "natural_017",
+      "context": {
+        "models": {
+          "A": {
+            "model_id": "demo-text-a",
+            "api_url": "http://127.0.0.1:8000/v1",
+            "credential_ref": "demo-text-a",
+            "eval_type": "openai_api",
+            "modality": "text"
+          }
+        },
+        "current_model": "A"
+      },
+      "input": "Python函数题先跑6道，每次回答最多生成512个token。代码交给沙箱后，单次执行最多等4秒，别把这两个限制弄成一个。"
+    },
+    {
+      "id": "natural_018",
+      "context": {
+        "models": {
+          "A": {
+            "model_id": "demo-text-a",
+            "api_url": "http://127.0.0.1:8000/v1",
+            "credential_ref": "demo-text-a",
+            "eval_type": "openai_api",
+            "modality": "text"
+          }
+        },
+        "current_model": "A"
+      },
+      "input": "常识情境补全那套跑12条，这次从Hugging Face取数据。随机种子固定42，批大小2，温度0，方便之后对照。"
+    },
+    {
+      "id": "natural_019",
+      "context": {
+        "models": {
+          "V": {
+            "model_id": "demo-vision-v",
+            "api_url": "http://127.0.0.1:8001/v1",
+            "credential_ref": "demo-vision-v",
+            "eval_type": "openai_api",
+            "modality": "multimodal"
+          }
+        },
+        "current_model": "V"
+      },
+      "input": "带图的学科题只看会计、物理和计算机科学，每科2条，其他学科先别加。一次提交就行。"
+    },
+    {
+      "id": "natural_020",
+      "context": {
+        "models": {
+          "V": {
+            "model_id": "demo-vision-v",
+            "api_url": "http://127.0.0.1:8001/v1",
+            "credential_ref": "demo-vision-v",
+            "eval_type": "openai_api",
+            "modality": "multimodal"
+          }
+        },
+        "current_model": "V"
+      },
+      "input": "文档看图问答取3条，图片幻觉里的random取5条，放一起跑。最大回答长度统一256，温度保持默认。"
+    },
+    {
+      "id": "natural_021",
+      "context": {
+        "models": {
+          "A": {
+            "model_id": "demo-text-a",
+            "api_url": "http://127.0.0.1:8000/v1",
+            "credential_ref": "demo-text-a",
+            "eval_type": "openai_api",
+            "modality": "text"
+          }
+        },
+        "current_model": "A"
+      },
+      "input": "原来想测数学和长文本，数学先放20条。现在预算缩了，长文本先算了，数学改成8条。温度也别按原来说的0.7调，保持默认，只把最大输出设成256。"
+    },
+    {
+      "id": "natural_022",
+      "context": {
+        "models": {
+          "A": {
+            "model_id": "demo-text-a",
+            "api_url": "http://127.0.0.1:8000/v1",
+            "credential_ref": "demo-text-a",
+            "eval_type": "openai_api",
+            "modality": "text"
+          },
+          "B": {
+            "model_id": "demo-text-b",
+            "api_url": "http://127.0.0.1:8002/v1",
+            "credential_ref": "demo-text-b",
+            "eval_type": "openai_api",
+            "modality": "text"
+          }
+        },
+        "current_model": "A"
+      },
+      "input": "昨天一直用A，这轮换B。还是数学应用题，取7条。A的地址和凭据别沿用过去，其他生成设置保持默认。"
+    },
+    {
+      "id": "natural_023",
+      "context": {
+        "models": {
+          "A": {
+            "model_id": "demo-text-a",
+            "api_url": "http://127.0.0.1:8000/v1",
+            "credential_ref": "demo-text-a",
+            "eval_type": "openai_api",
+            "modality": "text"
+          }
+        },
+        "current_model": "A"
+      },
+      "input": "数学和指令遵循本来都定10条，现在改一下：数学只要4条，指令遵循还是10条。放同一个任务，别都改成4条。"
+    },
+    {
+      "id": "natural_024",
+      "context": {
+        "models": {
+          "V": {
+            "model_id": "demo-vision-v",
+            "api_url": "http://127.0.0.1:8001/v1",
+            "credential_ref": "demo-vision-v",
+            "eval_type": "openai_api",
+            "modality": "multimodal"
+          }
+        },
+        "current_model": "V"
+      },
+      "input": "幻觉测试原来想把三组全跑了，今天先收一下，只留random和adversarial，各4条，popular这轮不做。"
+    },
+    {
+      "id": "natural_025",
+      "context": {
+        "models": {
+          "V": {
+            "model_id": "demo-vision-v",
+            "api_url": "http://127.0.0.1:8001/v1",
+            "credential_ref": "demo-vision-v",
+            "eval_type": "openai_api",
+            "modality": "multimodal"
+          }
+        },
+        "current_model": "V",
+        "notes": [
+          "昨天的POPE任务已失败，用户本次没有指定旧任务ID。"
+        ]
+      },
+      "input": "昨天那次已经失败了，不用再查，也不用恢复。今天重新开一次图片幻觉测试，popular取5条。"
+    },
+    {
+      "id": "natural_026",
+      "context": {
+        "models": {
+          "A": {
+            "model_id": "demo-text-a",
+            "api_url": "http://127.0.0.1:8000/v1",
+            "credential_ref": "demo-text-a",
+            "eval_type": "openai_api",
+            "modality": "text"
+          }
+        },
+        "current_model": "A"
+      },
+      "input": "帮我提交数学main子集5条——等一下，先别真的开跑，配置刚改过，你先检查一下有没有明显问题。"
+    },
+    {
+      "id": "natural_027",
+      "context": {
+        "models": {
+          "A": {
+            "model_id": "demo-text-a",
+            "api_url": "http://127.0.0.1:8000/v1",
+            "credential_ref": "demo-text-a",
+            "eval_type": "openai_api",
+            "modality": "text"
+          }
+        },
+        "current_model": "A",
+        "judges": {
+          "J1": {
+            "model_id": "demo-judge-j1",
+            "api_url": "http://127.0.0.1:8100/v1",
+            "credential_ref": "demo-judge-j",
+            "eval_type": "openai_api"
+          },
+          "J2": {
+            "model_id": "demo-judge-j2",
+            "api_url": "http://127.0.0.1:8102/v1",
+            "credential_ref": "demo-judge-j2",
+            "eval_type": "openai_api"
+          }
+        }
+      },
+      "input": "被测模型还是A，MT-Bench写作取3条。评分原来说用J1，现在统一换J2，别把被测模型也一起换了。"
+    },
+    {
+      "id": "natural_028",
+      "context": {
+        "models": {
+          "A": {
+            "model_id": "demo-text-a",
+            "api_url": "http://127.0.0.1:8000/v1",
+            "credential_ref": "demo-text-a",
+            "eval_type": "openai_api",
+            "modality": "text"
+          }
+        },
+        "current_model": "A"
+      },
+      "input": "上次日志里说跑了32条，批大小也是8，不过那是旧配置。这次常识补全只跑6条，批大小1，随机种子设9，别照抄日志里的数。"
+    },
+    {
+      "id": "natural_029",
+      "context": {
+        "current_job": {
+          "job_id": "job_029",
+          "status": "running"
+        }
+      },
+      "input": "这单怎么还没结束？先让我看看现在做到哪一步、进度多少，结果等跑完再说。"
+    },
+    {
+      "id": "natural_030",
+      "context": {
+        "current_job": {
+          "job_id": "job_030",
+          "status": "completed"
+        }
+      },
+      "input": "这单已经跑完了，把最后的指标和分数取回来就行，过程日志不用给我。"
+    },
+    {
+      "id": "natural_031",
+      "context": {
+        "current_job": {
+          "job_id": "job_031",
+          "status": "running"
+        },
+        "last_event_cursor": 20
+      },
+      "input": "接着上次的地方看这单的运行记录，已经看过的别再拿了，这回最多30条。"
+    },
+    {
+      "id": "natural_032",
+      "context": {
+        "jobs": [
+          {
+            "job_id": "job_math_today",
+            "description": "今天的数学评测",
+            "status": "running"
+          },
+          {
+            "job_id": "job_image_today",
+            "description": "今天的图片评测",
+            "status": "running"
+          },
+          {
+            "job_id": "job_math_yesterday",
+            "description": "昨天的数学评测",
+            "status": "completed"
+          }
+        ]
+      },
+      "input": "今天那个数学先停了，图片继续。已经做完的部分留着，后面还要看。"
+    },
+    {
+      "id": "natural_033",
+      "context": {
+        "last_submission": {
+          "idempotency_key": "request_033",
+          "response_received": false,
+          "job_id": null
+        }
+      },
+      "input": "刚才提交时页面断了，不知道服务收没收到。先找找刚才那单，别再创建重复的。"
+    },
+    {
+      "id": "natural_034",
+      "context": {},
+      "input": "先别跑，我想看看POPE到底有哪些子集、用什么指标，再决定测哪组。"
+    },
+    {
+      "id": "natural_035",
+      "context": {
+        "models": {
+          "V1": {
+            "model_id": "demo-vision-v1",
+            "api_url": "http://127.0.0.1:8001/v1",
+            "credential_ref": "demo-vision-v",
+            "eval_type": "openai_api",
+            "modality": "multimodal"
+          },
+          "V2": {
+            "model_id": "demo-vision-v2",
+            "api_url": "http://127.0.0.1:8004/v1",
+            "credential_ref": "demo-vision-v2",
+            "eval_type": "openai_api",
+            "modality": "multimodal"
+          }
+        },
+        "current_model": null,
+        "notes": [
+          "V1和V2均为今天上线的模型，没有默认选择或历史选择记录。"
+        ]
+      },
+      "input": "用今天刚上的那个模型查一下图片幻觉，先跑5条。"
+    },
+    {
+      "id": "natural_036",
+      "context": {
+        "jobs": [
+          {
+            "job_id": "job_math_1",
+            "description": "数学评测",
+            "status": "running"
+          },
+          {
+            "job_id": "job_math_2",
+            "description": "数学评测",
+            "status": "running"
+          }
+        ]
+      },
+      "input": "数学那单先停一下，别继续占资源了。"
+    },
+    {
+      "id": "natural_037",
+      "context": {
+        "models": {
+          "A": {
+            "model_id": "demo-text-a",
+            "api_url": "http://127.0.0.1:8000/v1",
+            "credential_ref": "demo-text-a",
+            "eval_type": "openai_api",
+            "modality": "text"
+          }
+        },
+        "current_model": "A",
+        "judges": {},
+        "default_judge": null
+      },
+      "input": "MT-Bench写作那组先跑5条，用A就行。"
+    },
+    {
+      "id": "natural_038",
+      "context": {
+        "models": {
+          "A": {
+            "model_id": "demo-text-a",
+            "api_url": "http://127.0.0.1:8000/v1",
+            "credential_ref": "demo-text-a",
+            "eval_type": "openai_api",
+            "modality": "text"
+          },
+          "B": {
+            "model_id": "demo-text-b",
+            "api_url": "http://127.0.0.1:8002/v1",
+            "credential_ref": "demo-text-b",
+            "eval_type": "openai_api",
+            "modality": "text"
+          }
+        },
+        "current_job": {
+          "job_id": "job_038",
+          "model": "A",
+          "status": "running"
+        }
+      },
+      "input": "这单别停，直接换B接着现在的进度跑，做完的别重算。"
+    },
+    {
+      "id": "natural_039",
+      "context": {},
+      "input": "想测它听中文语音、转成文字的能力，先选个现成评测集跑10条。"
+    },
+    {
+      "id": "natural_040",
+      "context": {
+        "models": {
+          "A": {
+            "model_id": "demo-text-a",
+            "api_url": "http://127.0.0.1:8000/v1",
+            "credential_ref": "demo-text-a",
+            "eval_type": "openai_api",
+            "modality": "text"
+          }
+        },
+        "current_model": "A"
+      },
+      "input": "数学和指令遵循都跑一下，每个各10条，但这次两组加起来最多只能跑10条，你直接安排。"
+    }
+  ]
+}
+
